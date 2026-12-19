@@ -723,12 +723,19 @@
 
 .code-box pre {
   padding: 1.15rem;
-  font-family: 'Consolas', 'Courier New', monospace;
-  font-size: 0.84rem;
-  line-height: 1.65;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.72;
   color: var(--text-primary);
   overflow-x: auto;
   white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.code-box--tree pre {
+  white-space: pre;
+  word-break: normal;
+  font-size: 0.78rem;
 }
 
 /* Editorial Table (for Lesson 2 CRAAP/Source Evaluation & Rubrics) */

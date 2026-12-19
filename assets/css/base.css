@@ -131,6 +131,11 @@ sub {
   white-space: nowrap;
 }
 
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
 /* Typography Hierarchy */
 h1, h2, h3, h4, .serif-display {
   font-family: var(--font-serif);
