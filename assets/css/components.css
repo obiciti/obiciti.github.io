@@ -337,6 +337,32 @@
   align-items: start;
 }
 
+.screenshot-grid--balanced-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+  align-items: stretch;
+}
+
+.screenshot-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  justify-content: space-between;
+}
+
+.screenshot-grid--balanced-3 > .screenshot-figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (max-width: 720px) {
+  .screenshot-grid--balanced-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
 .screenshot-figure {
   background: var(--color-cream-light);
   border: 1px solid var(--border-subtle);
