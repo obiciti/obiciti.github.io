@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 4: Sử dụng công cụ hợp tác trực tuyến trong dự án nhóm — Lê Gia Hân</title>
+  <meta name="description" content="Báo cáo cá nhân Bài 4 (Mục 4.4): Điều phối dự án nhóm Nghiên cứu AI trong Thiên văn học bằng hệ sinh thái Trello/Jira, Google Docs, Google Drive + Apps Script và Discord." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand__title">Lê Gia Hân</span>
+        <span class="brand__subtitle">MSV: 26000399 · K71 Tài năng Vật lý học · HUS</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Mở menu điều hướng">Menu ☰</button>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a href="../index.html" class="nav-link">01. Giới thiệu</a>
+        <a href="../projects.html" class="nav-link is-active">02. Dự án (6 Bài tập)</a>
+        <a href="../reflection.html" class="nav-link">03. Tổng kết</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== PAGE HERO ==================== -->
+    <section class="page-hero">
+      <div class="undertone-dots undertone-dots--tr"></div>
+      <div class="container reveal">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Trang Giới thiệu</a>
+          <span class="breadcrumb__sep">/</span>
+          <a href="../projects.html">Trang Dự án</a>
+          <span class="breadcrumb__sep">/</span>
+          <span>Bài 04 (Mục 4.4)</span>
+        </nav>
+
+        <div class="page-hero__meta">
+          <span class="tag tag--plum">Bài tập 3 · Bài 4</span>
+          <span class="tag">Mục 4.4: Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</span>
+          <span class="tag">Vai trò: Nhóm trưởng · 4 Công cụ · 8 Ảnh minh chứng</span>
+        </div>
+
+        <h1>Giao tiếp và hợp tác trong môi trường số</h1>
+        <p class="page-hero__desc">
+          <strong>Báo cáo cá nhân điều phối dự án nhóm:</strong> <em>“Ứng dụng công nghệ số và Trí tuệ nhân tạo (AI) trong phát hiện và nghiên cứu các hiện tượng thiên văn”</em> — Trình bày quá trình thiết lập, tự động hóa và kết nối 4 nhóm công cụ hợp tác trực tuyến (Quản lý tác vụ, Soạn thảo cộng tác, Lưu trữ đám mây kèm Google Apps Script, và Giao tiếp thời gian thực) trong 07 ngày thực hiện.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== LESSON CONTENT ==================== -->
+    <section class="section">
+      <div class="container lesson-layout">
+
+        <!-- MỤC LỤC BÀI TẬP -->
+        <aside class="lesson-toc reveal">
+          <p class="lesson-toc__title">Nội dung Bài 04</p>
+          <ul>
+            <li><a href="#tong-quan">1. Tổng quan dự án &amp; Vai trò cá nhân</a></li>
+            <li><a href="#cong-cu-1-2">2. Quản lý dự án &amp; Soạn thảo cộng tác</a></li>
+            <li><a href="#cong-cu-3-4">3. Lưu trữ tự động &amp; Giao tiếp Discord</a></li>
+            <li><a href="#nhat-ky-7-ngay">4. Nhật ký thực hiện trong 7 ngày</a></li>
+            <li><a href="#danh-gia-thach-thuc">5. Hiệu quả, Thách thức &amp; Giải pháp</a></li>
+            <li><a href="#bai-hoc-dinh-kem">6. Bài học kinh nghiệm &amp; Tệp báo cáo</a></li>
+          </ul>
+        </aside>
+
+        <div>
+          <!-- ==================== 1. TỔNG QUAN DỰ ÁN & VAI TRÒ CÁ NHÂN ==================== -->
+          <section id="tong-quan" class="content-block reveal">
+            <h2 class="content-block__title">1. Tổng quan về quá trình tham gia dự án nhóm</h2>
+            <p>
+              <strong>Đề tài dự án nhóm (Nhóm 20):</strong> <em>“Ứng dụng công nghệ số và Trí tuệ nhân tạo (AI) trong phát hiện và nghiên cứu các hiện tượng thiên văn”</em>, triển khai trong thời gian <strong>01 tuần (07 ngày)</strong> nhằm làm rõ cách AI hỗ trợ xử lý dữ liệu quan sát vũ trụ, phân loại thiên hà, phát hiện ngoại hành tinh và nhận diện các hiện tượng thiên văn bất thường.
+            </p>
+
+            <div class="grid-2" style="margin-top: 1.25rem;">
+              <div class="card" style="padding: 1.4rem;">
+                <span class="tag tag--plum" style="margin-bottom: 0.65rem;">Vai trò điều phối: Nhóm trưởng</span>
+                <ul style="font-size: 0.86rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.45rem;">
+                  <li>Định hướng nội dung nghiên cứu, chọn lọc nguồn tài liệu khoa học đảm bảo độ chính xác và bám sát mục tiêu đề tài.</li>
+                  <li>Lập dàn ý tổng thể, phân chia đầu mục, thiết lập deadline, theo dõi tiến độ và điều phối hỗ trợ thành viên khi phát sinh vướng mắc.</li>
+                  <li>Thiết lập kiến trúc lưu trữ nhiều cấp trên đám mây, viết kịch bản tự động tạo cây thư mục, phân quyền truy cập và tổng hợp phiên bản sản phẩm cuối.</li>
+                </ul>
+              </div>
+
+              <div class="card" style="padding: 1.4rem;">
+                <span class="tag" style="margin-bottom: 0.65rem;">Nhiệm vụ chuyên môn cá nhân phụ trách</span>
+                <ul style="font-size: 0.86rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.45rem;">
+                  <li>Chuyên sâu mảng <strong>Phát hiện ngoại hành tinh (Exoplanets)</strong> bằng AI &amp; Machine Learning.</li>
+                  <li>Phân tích cơ chế mạng nơ-ron nhận diện sự suy giảm độ sáng trên <strong>đường cong ánh sáng (Light Curve)</strong> khi hành tinh đi qua phía trước ngôi sao chủ (phương pháp quá cảnh — <em>Transit Method</em>).</li>
+                  <li>Biên soạn dẫn chứng thực tiễn từ hai sứ mệnh kính thiên văn không gian <strong>NASA Kepler</strong> (phát hiện <em>Kepler-90i</em>) và <strong>TESS</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== 2. CÔNG CỤ 1 & 2: TRELLO/BOARD QUẢN LÝ & GOOGLE DOCS ==================== -->
+          <section id="cong-cu-1-2" class="content-block reveal">
+            <h2 class="content-block__title">2. Thiết lập công cụ Quản lý dự án &amp; Soạn thảo cộng tác</h2>
+            <p style="margin-bottom: 1.25rem;">
+              Tất cả không gian làm việc đều hiển thị rõ tài khoản cá nhân <strong>Han Le Gia (<code>26000399@hus.edu.vn</code>)</strong> trong quá trình giao việc, đóng góp chuyên môn và phản biện trực tuyến (nhấn vào ảnh để phóng to):
+            </p>
+
+            <div class="practice-group">
+              <!-- 2.1 Quản lý dự án -->
+              <article class="step-card">
+                <div class="step-card__header">
+                  <span class="step-badge">Công cụ 01 · Quản lý dự án</span>
+                  <h3>Bảng quản lý nhiệm vụ nhóm (Trello / Task Board — Nhóm 20)</h3>
+                </div>
+                <p class="step-card__desc">
+                  <strong>Hoạt động cá nhân:</strong> Khởi tạo không gian làm việc chung, tách nhỏ đề tài thành 14 đầu việc cụ thể, gắn người phụ trách (<em>Assignee</em>), người kiểm duyệt (<em>Reporter: Han Le Gia</em>), mức độ ưu tiên (<em>Highest / High / Medium</em>) và hạn hoàn thành.
+                </p>
+                <div class="grid-2" style="margin-bottom: 1rem;">
+                  <div class="card" style="padding: 1rem;">
+                    <strong style="color: var(--color-plum); font-size: 0.85rem;">✦ Ưu điểm thực tế:</strong>
+                    <p style="font-size: 0.83rem; margin-top: 0.25rem;">Giao diện trực quan, quản lý công việc có hệ thống, dễ kiểm soát tiến độ từng thành viên và hạn chế tối đa việc bỏ sót đầu mục.</p>
+                  </div>
+                  <div class="card" style="padding: 1rem;">
+                    <strong style="color: var(--color-rose); font-size: 0.85rem;">✦ Hạn chế nhận diện:</strong>
+                    <p style="font-size: 0.83rem; margin-top: 0.25rem;">Chưa hỗ trợ thảo luận học thuật chuyên sâu hay chỉnh sửa văn bản trực tiếp; độ chính xác tiến độ vẫn phụ thuộc vào ý thức cập nhật thẻ của từng người.</p>
+                  </div>
+                </div>
+                <div class="screenshot-grid">
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-4/image1.png" alt="Minh chứng 1: Không gian quản lý danh sách nhiệm vụ, phân công thành viên, mức ưu tiên và tài khoản Han Le Gia (26000399@hus.edu.vn)" data-lightbox="../assets/images/bai-4/image1.png" />
+                    <figcaption>Minh chứng 4.1 — Bảng phân công nhiệm vụ, mức ưu tiên và theo dõi trạng thái của Nhóm 20 (Tài khoản: Han Le Gia · 26000399@hus.edu.vn).</figcaption>
+                  </figure>
+                </div>
+              </article>
+
+              <!-- 2.2 Google Docs -->
+              <article class="step-card">
+                <div class="step-card__header">
+                  <span class="step-badge">Công cụ 02 · Soạn thảo cộng tác</span>
+                  <h3>Google Docs — Đồng biên tập thời gian thực, Lịch sử phiên bản &amp; Bình luận</h3>
+                </div>
+                <p class="step-card__desc">
+                  <strong>Hoạt động cá nhân:</strong> Trực tiếp biên soạn mục <em>3.2. Phát hiện ngoại hành tinh (Exoplanets) — Lê Gia Hân</em> trên tài liệu chung, kiểm soát đóng góp qua <strong>Nhật ký phiên bản (Version History)</strong> và sử dụng tính năng <strong>Comment (@mention)</strong> để góp ý làm sâu sắc thêm phần phân loại thiên hà của thành viên khác.
+                </p>
+                <div class="screenshot-grid">
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-4/image2.png" alt="Minh chứng 2: Nhật ký phiên bản Google Docs ghi nhận trực tiếp phần biên soạn Mục 3.2 Phát hiện ngoại hành tinh (Exoplanets) của Lê Gia Hân" data-lightbox="../assets/images/bai-4/image2.png" />
+                    <figcaption>Minh chứng 4.2 — Lịch sử phiên bản (Version History) ghi rõ phần đóng góp nội dung chuyên môn Kepler &amp; TESS của Lê Gia Hân.</figcaption>
+                  </figure>
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-4/image3.png" alt="Minh chứng 3: Sử dụng tính năng Bình luận (Comment) gắn thẻ thành viên để đề xuất bổ sung chi tiết học thuật trên Google Docs" data-lightbox="../assets/images/bai-4/image3.png" />
+                    <figcaption>Minh chứng 4.3 — Tương tác phản biện và đề xuất chỉnh sửa trực tiếp qua tính năng Comment trên Google Docs.</figcaption>
+                  </figure>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ==================== 3. CÔNG CỤ 3 & 4: GOOGLE DRIVE + APPS SCRIPT & DISCORD ==================== -->
+          <section id="cong-cu-3-4" class="content-block reveal">
+            <h2 class="content-block__title">3. Lưu trữ đám mây tự động hóa (Google Drive + Apps Script) &amp; Giao tiếp Discord</h2>
+
+            <div class="practice-group">
+              <!-- 2.3 Google Drive & Apps Script -->
+              <article class="step-card">
+                <div class="step-card__header">
+                  <span class="step-badge">Công cụ 03 · Lưu trữ &amp; Tự động hóa</span>
+                  <h3>Google Drive kết hợp Google Apps Script khởi tạo cây thư mục chuẩn</h3>
+                </div>
+                <p class="step-card__desc">
+                  <strong>Điểm sáng tạo kỹ thuật:</strong> Thay vì tạo thủ công dễ sai sót, mình viết đoạn mã <strong>Google Apps Script (<code>taoCauTrucDriveChuan</code>)</strong> để tự động tạo toàn bộ 8 thư mục của dự án <code>DU_AN_AI_THIEN_VAN_HOC_2026</code> cùng các thư mục con cá nhân cho 5 thành viên; đồng thời thống nhất quy tắc đặt tên tệp <code>Nhom_TenThanhVien_LoaiTaiLieu_NgayThang_PhienBan</code> và phân quyền <em>Viewer / Commenter / Editor</em> rõ ràng.
+                </p>
+                <div class="screenshot-grid">
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-4/image4.png" alt="Minh chứng 4: Cấu trúc 8 thư mục chuẩn hóa của dự án DU_AN_AI_THIEN_VAN_HOC_2026 trên Google Drive" data-lightbox="../assets/images/bai-4/image4.png" />
+                    <figcaption>Minh chứng 4.4 — Cấu trúc thư mục nhiều cấp từ <code>00_QUAN_LY_DU_AN</code> đến <code>07_LUU_TRU_PHIEN_BAN_CU</code>.</figcaption>
+                  </figure>
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-4/image5.png" alt="Minh chứng 5: Kịch bản Google Apps Script tự động hóa khởi tạo hệ thống thư mục nhóm trên Google Drive" data-lightbox="../assets/images/bai-4/image5.png" />
+                    <figcaption>Minh chứng 4.5 — Viết và thực thi hàm <code>taoCauTrucDriveChuan</code> trên Google Apps Script.</figcaption>
+                  </figure>
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-4/image6.png" alt="Minh chứng 6: Quản lý phân quyền chia sẻ thư mục và lưu trữ phiên bản trên Google Drive" data-lightbox="../assets/images/bai-4/image6.png" />
+                    <figcaption>Minh chứng 4.6 — Quản lý quyền truy cập chia sẻ và lưu trữ các phiên bản báo cáo của nhóm.</figcaption>
+                  </figure>
+                </div>
+              </article>
+
+              <!-- 2.4 Discord -->
+              <article class="step-card">
+                <div class="step-card__header">
+                  <span class="step-badge">Công cụ 04 · Giao tiếp nhóm</span>
+                  <h3>Máy chủ Discord — Phân kênh thảo luận chuyên đề &amp; Cập nhật tiến độ</h3>
+                </div>
+                <p class="step-card__desc">
+                  <strong>Hoạt động cá nhân:</strong> Thiết lập máy chủ Discord tách biệt rõ các kênh chức năng (<code>#thảo-luận-học-tập</code>, <code>#cập-nhật-tiến-độ</code>) để khởi xướng ý tưởng dàn ý, nhắc deadline nhanh và tiếp nhận báo cáo hoàn thành từ các thành viên.
+                </p>
+                <div class="grid-2" style="margin-bottom: 1rem;">
+                  <div class="card" style="padding: 1rem;">
+                    <strong style="color: var(--color-plum); font-size: 0.85rem;">✦ Ưu điểm thực tế:</strong>
+                    <p style="font-size: 0.83rem; margin-top: 0.25rem;">Phản hồi tức thời, phân luồng hội thoại theo từng kênh chủ đề rõ ràng, chia sẻ tệp nhanh giúp điều phối nhóm linh hoạt.</p>
+                  </div>
+                  <div class="card" style="padding: 1rem;">
+                    <strong style="color: var(--color-rose); font-size: 0.85rem;">✦ Hạn chế nhận diện:</strong>
+                    <p style="font-size: 0.83rem; margin-top: 0.25rem;">Tin nhắn dễ bị trôi khi thảo luận sôi nổi; cần chốt lại các quyết định quan trọng sang Trello và Google Docs để tránh thất lạc.</p>
+                  </div>
+                </div>
+                <div class="screenshot-grid">
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-4/image7.png" alt="Minh chứng 7: Tài khoản Lê Gia Hân khởi xướng trao đổi ý tưởng dàn ý tại kênh #thảo-luận-học-tập trên Discord" data-lightbox="../assets/images/bai-4/image7.png" />
+                    <figcaption>Minh chứng 4.7 — Chủ động gợi mở thảo luận dàn ý tại kênh <code>#thảo-luận-học-tập</code>.</figcaption>
+                  </figure>
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-4/image8.png" alt="Minh chứng 8: Theo dõi thành viên báo cáo hoàn thành nhiệm vụ tại kênh #cập-nhật-tiến-độ trên Discord" data-lightbox="../assets/images/bai-4/image8.png" />
+                    <figcaption>Minh chứng 4.8 — Ghi nhận cập nhật hoàn thành phần việc của thành viên tại kênh <code>#cập-nhật-tiến-độ</code>.</figcaption>
+                  </figure>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ==================== 4. NHẬT KÝ QUÁ TRÌNH THỰC HIỆN 7 NGÀY ==================== -->
+          <section id="nhat-ky-7-ngay" class="content-block reveal">
+            <h2 class="content-block__title">4. Nhật ký quá trình thực hiện nhiệm vụ cá nhân (07 Ngày)</h2>
+
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th style="width: 100px;">Thời gian</th>
+                    <th>Công việc cá nhân thực hiện</th>
+                    <th style="width: 175px;">Công cụ sử dụng</th>
+                    <th>Kết quả đạt được</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Ngày 1</strong></td>
+                    <td>Thiết lập không gian làm việc, tạo bảng quản lý dự án, phân công nhiệm vụ và thống nhất quy ước trao đổi.</td>
+                    <td>Trello, Discord</td>
+                    <td>Hoàn thiện hệ thống làm việc chung, các thành viên nắm rõ đầu việc cá nhân.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Ngày 2</strong></td>
+                    <td>Tìm kiếm, chọn lọc tài liệu thiên văn &amp; AI; xây dựng cấu trúc lưu trữ và chia sẻ tài liệu cho nhóm.</td>
+                    <td>Google Drive, Google Docs</td>
+                    <td>Tập hợp nguồn học liệu ban đầu và hoàn thiện kiến trúc thư mục nhóm.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Ngày 3</strong></td>
+                    <td>Xây dựng dàn ý tổng thể, trực tiếp biên soạn chuyên mục phát hiện ngoại hành tinh (Kepler/TESS).</td>
+                    <td>Google Docs, Trello</td>
+                    <td>Hoàn thành bản nháp chuyên môn cá nhân và cập nhật trạng thái thẻ nhiệm vụ.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Ngày 4</strong></td>
+                    <td>Trao đổi với các thành viên, tiếp nhận góp ý, để lại bình luận phản hồi và điều chỉnh nội dung.</td>
+                    <td>Discord, Google Docs</td>
+                    <td>Thống nhất hướng triển khai liên mục và nâng cao độ chi tiết học thuật.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Ngày 5</strong></td>
+                    <td>Kiểm tra tiến độ toàn nhóm, nhắc nhở deadline, tổng hợp và biên tập khớp nối các phần nội dung.</td>
+                    <td>Trello, Discord, Google Docs</td>
+                    <td>Các thẻ nhiệm vụ được đồng bộ trạng thái; văn phong báo cáo thống nhất về bố cục.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Ngày 6</strong></td>
+                    <td>Rà soát học liệu, tự động hóa chuẩn hóa cây thư mục, kiểm tra quy tắc đặt tên tệp và quyền truy cập.</td>
+                    <td>Google Drive, Google Apps Script</td>
+                    <td>Hoàn thiện kho lưu trữ nhiều cấp sạch gọn và tập hợp đủ bộ minh chứng cá nhân.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Ngày 7</strong></td>
+                    <td>Kiểm tra sản phẩm cuối cùng, tổng hợp đóng góp, rà soát toàn bộ nhiệm vụ và bàn giao hồ sơ dự án.</td>
+                    <td>Trello, Google Docs, Google Drive, Discord</td>
+                    <td>Hoàn thiện sản phẩm nhóm đúng hạn và tổng kết trọn vẹn quy trình cộng tác số.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ==================== 5. ĐÁNH GIÁ HIỆU QUẢ, THÁCH THỨC & GIẢI PHÁP ==================== -->
+          <section id="danh-gia-thach-thuc" class="content-block reveal">
+            <h2 class="content-block__title">5. Đánh giá sự kết nối công cụ, Thách thức thực tế &amp; Giải pháp</h2>
+
+            <div class="card" style="margin-bottom: 1.5rem;">
+              <span class="eyebrow" style="margin-bottom: 0.4rem;">Chuỗi liên kết khép kín 4 công cụ</span>
+              <p style="font-size: 0.9rem;">
+                Bốn nền tảng được kết nối thành một luồng làm việc bổ trợ chặt chẽ: <strong>Trello</strong> đóng vai trò bản đồ điều phối nhiệm vụ &amp; hạn chót → <strong>Discord</strong> là kênh liên lạc phản ứng nhanh để thảo luận và nhắc việc → <strong>Google Docs</strong> là bàn biên tập chung theo thời gian thực có kiểm soát lịch sử phiên bản → <strong>Google Drive (+ Apps Script)</strong> là kho lưu trữ phân quyền chuẩn hóa từ tài liệu thô đến ấn phẩm hoàn chỉnh.
+              </p>
+            </div>
+
+            <div class="grid-3">
+              <article class="card" style="padding: 1.4rem;">
+                <span class="tag" style="margin-bottom: 0.65rem;">Thách thức 01</span>
+                <h4 style="margin-bottom: 0.45rem;">Lệch nhịp cập nhật &amp; đồng bộ tiến độ</h4>
+                <p style="font-size: 0.84rem;"><strong>Nguyên nhân &amp; Ảnh hưởng:</strong> Lịch học cá nhân khác nhau khiến một số thành viên quên cập nhật trạng thái thẻ, gây khó khăn khi đánh giá tiến độ thực tế.</p>
+                <p style="font-size: 0.84rem; color: var(--color-plum); margin-top: 0.45rem;"><strong>Cách mình xử lý:</strong> Gắn mốc deadline cụ thể trên Trello kết hợp rà soát định kỳ và chủ động nhắc việc trực tiếp tại kênh <code>#cập-nhật-tiến-độ</code> của Discord.</p>
+              </article>
+
+              <article class="card" style="padding: 1.4rem;">
+                <span class="tag" style="margin-bottom: 0.65rem;">Thách thức 02</span>
+                <h4 style="margin-bottom: 0.45rem;">Xung đột định dạng khi đồng biên tập</h4>
+                <p style="font-size: 0.84rem;"><strong>Nguyên nhân &amp; Ảnh hưởng:</strong> Nhiều thành viên cùng viết trên một tệp với văn phong và cách trình bày khác nhau, dễ trùng lặp ý hoặc lệch chuẩn trình bày.</p>
+                <p style="font-size: 0.84rem; color: var(--color-plum); margin-top: 0.45rem;"><strong>Cách mình xử lý:</strong> Chia rõ đề mục từng người từ đầu, thống nhất định dạng chung và dùng Comment cùng Version History trên Google Docs để kiểm tra thay đổi.</p>
+              </article>
+
+              <article class="card" style="padding: 1.4rem;">
+                <span class="tag" style="margin-bottom: 0.65rem;">Thách thức 03</span>
+                <h4 style="margin-bottom: 0.45rem;">Phân mảnh tệp tin &amp; nhầm lẫn phiên bản</h4>
+                <p style="font-size: 0.84rem;"><strong>Nguyên nhân &amp; Ảnh hưởng:</strong> Tài liệu tải lên từ nhiều nguồn với cách đặt tên tùy hứng khiến việc tra cứu lại bản mới nhất tốn nhiều thời gian.</p>
+                <p style="font-size: 0.84rem; color: var(--color-plum); margin-top: 0.45rem;"><strong>Cách mình xử lý:</strong> Viết Google Apps Script tự động dựng khung thư mục phân cấp chuẩn và thống nhất cú pháp tên tệp <code>Nhom_TenTV_LoaiTL_Ngay_PhienBan</code>.</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- ==================== 6. BÀI HỌC KINH NGHIỆM & TỆP ĐÍNH KÈM ==================== -->
+          <section id="bai-hoc-dinh-kem" class="content-block reveal">
+            <h2 class="content-block__title">6. Bài học kinh nghiệm cá nhân &amp; Hồ sơ báo cáo gốc</h2>
+
+            <div class="card" style="margin-bottom: 1.5rem;">
+              <ul style="font-size: 0.88rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.5rem;">
+                <li>✦ <strong>Năng lực điều phối &amp; Quản trị tiến độ:</strong> Rèn luyện kỹ năng chia nhỏ mục tiêu lớn thành các tác vụ đo lường được, xác lập thứ tự ưu tiên (Priority) và theo dõi deadline chủ động trên cương vị Nhóm trưởng.</li>
+                <li>✦ <strong>Giao tiếp số &amp; Phản biện xây dựng:</strong> Cải thiện rõ rệt khả năng truyền đạt yêu cầu ngắn gọn, góp ý học thuật văn minh qua Comment và duy trì sự gắn kết giữa các thành viên từ xa.</li>
+                <li>✦ <strong>Tư duy hệ thống hóa &amp; Tự động hóa lưu trữ:</strong> Biết vận dụng lập trình kịch bản nhẹ (Google Apps Script) và phân quyền đám mây để giải quyết triệt để bài toán tổ chức tài nguyên nhóm quy mô nhiều thành viên.</li>
+              </ul>
+            </div>
+
+            <div class="attachment-list">
+              <a href="../assets/docs/BaiTap4_4.4_CongCuHopTacTrucTuyen_LeGiaHan.docx" download class="attachment-item">
+                <div class="attachment-item__meta">
+                  <span>Báo cáo cá nhân gốc (.docx)</span>
+                  <strong>Báo cáo Hợp tác trực tuyến trong dự án nhóm — Lê Gia Hân</strong>
+                </div>
+                <span>↓</span>
+              </a>
+              <a href="../projects.html" class="attachment-item">
+                <div class="attachment-item__meta">
+                  <span>Danh mục Portfolio</span>
+                  <strong>Quay lại tổng quan 6 Dự án học tập</strong>
+                </div>
+                <span>→</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- ĐIỀU HƯỚNG BÀI TRƯỚC / BÀI TIẾP -->
+          <nav class="lesson-pagination" aria-label="Điều hướng bài tập">
+            <a href="bai-3.html" class="page-nav-card">
+              <span>← Bài trước</span>
+              <strong>Bài 3: Tổng quan về trí tuệ nhân tạo</strong>
+            </a>
+            <a href="bai-5.html" class="page-nav-card page-nav-card--next">
+              <span>Bài tiếp theo →</span>
+              <strong>Bài 5: Sáng tạo nội dung số</strong>
+            </a>
+          </nav>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>© 2026 Lê Gia Hân (MSV: 26000399 · K71 Tài năng Vật lý học) · Bài 4 (Mục 4.4)</span>
+        <a href="../projects.html" style="color: var(--color-plum); font-weight: 500;">Xem toàn bộ 6 Bài tập →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

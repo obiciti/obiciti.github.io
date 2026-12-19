@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F4FCFF"/>
+      <stop offset="52%" stop-color="#92EEFF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#D8FFC5" stop-opacity="0.65"/>
+    </linearGradient>
+    <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#30AFFF" fill-opacity="0.28"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#dots)"/>
+  <rect x="36" y="36" width="728" height="428" rx="12" fill="none" stroke="#0A4A73" stroke-opacity="0.25" stroke-dasharray="6 6"/>
+  <circle cx="400" cy="220" r="34" fill="#30AFFF" fill-opacity="0.14"/>
+  <path d="M386 228 L396 216 L404 225 L412 213 L420 228 Z" fill="#0E6BA8" fill-opacity="0.7"/>
+  <circle cx="392" cy="210" r="3.5" fill="#0E6BA8" fill-opacity="0.7"/>
+  <text x="400" y="285" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#0A3652">Khung Ảnh Minh Họa Mẫu</text>
+  <text x="400" y="314" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0E72B3">Thay đường dẫn ảnh của bạn vào thẻ &lt;img&gt; hoặc thư mục assets/images/</text>
+</svg>

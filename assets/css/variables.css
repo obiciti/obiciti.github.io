@@ -1,0 +1,64 @@
+/* ==========================================================================
+   VARIABLES & DESIGN TOKENS
+   Palette: #30AFFF (Sky Blue), #92EEFF (Aqua), #D8FFC5 (Soft Mint), #C4F7CA (Pastel Green)
+   Style: Editorial Minimal, Clean Vietnamese Serif + Readable Modern Body
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+
+:root {
+  /* Core Palette (Blue & Mint) */
+  --color-plum: #0A4A73;          /* High-contrast deep ocean blue for headings/strong text */
+  --color-plum-dark: #07324F;     /* Deeper navy-blue for emphasis */
+  --color-rose: #30AFFF;          /* Primary brand accent (#30AFFF) */
+  --color-blush: #92EEFF;         /* Light aqua accent (#92EEFF) */
+  --color-mint: #D8FFC5;          /* Soft mint (#D8FFC5) */
+  --color-mint-deep: #C4F7CA;     /* Pastel green (#C4F7CA) */
+  --color-cream: #F4FCFF;         /* Airy cool-white base */
+  --color-cream-light: #FFFFFF;
+  --color-cream-dark: #E3F6FC;
+
+  /* Functional Colors */
+  --bg-primary: var(--color-cream);
+  --bg-surface: rgba(255, 255, 255, 0.82);
+  --bg-surface-solid: #FAFEFF;
+  --text-primary: #0F2E40;
+  --text-heading: #0A3652;
+  --text-secondary: #2B5268;
+  --text-muted: #527B91;
+
+  /* Borders & Lines */
+  --border-subtle: rgba(10, 74, 115, 0.14);
+  --border-strong: rgba(48, 175, 255, 0.42);
+  --border-dashed: rgba(48, 175, 255, 0.55);
+
+  /* Gradients */
+  --gradient-editorial: linear-gradient(135deg, rgba(146, 238, 255, 0.42) 0%, rgba(216, 255, 197, 0.36) 52%, rgba(244, 252, 255, 0) 100%);
+  --gradient-accent: linear-gradient(135deg, #1B8CE0 0%, #30AFFF 58%, #5FD1B8 100%);
+  --gradient-soft-card: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(216, 255, 197, 0.28) 65%, rgba(146, 238, 255, 0.22) 100%);
+  --gradient-mesh:
+    radial-gradient(at 10% 14%, rgba(146, 238, 255, 0.55) 0px, transparent 52%),
+    radial-gradient(at 88% 10%, rgba(216, 255, 197, 0.55) 0px, transparent 48%),
+    radial-gradient(at 78% 86%, rgba(196, 247, 202, 0.48) 0px, transparent 55%),
+    radial-gradient(at 18% 88%, rgba(48, 175, 255, 0.14) 0px, transparent 50%);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-quote: 'Lora', Georgia, serif;
+  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing & Sizing */
+  --container-max: 1140px;
+  --container-narrow: 860px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-soft: 0 10px 30px -10px rgba(10, 74, 115, 0.08);
+  --shadow-hover: 0 18px 38px -12px rgba(48, 175, 255, 0.22);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

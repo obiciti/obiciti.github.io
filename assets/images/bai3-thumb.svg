@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F4FCFF"/>
+      <stop offset="52%" stop-color="#92EEFF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#D8FFC5" stop-opacity="0.65"/>
+    </linearGradient>
+    <pattern id="dots3" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#30AFFF" fill-opacity="0.28"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg3)"/>
+  <rect width="800" height="450" fill="url(#dots3)"/>
+  <rect x="28" y="28" width="744" height="394" rx="14" fill="none" stroke="#0A4A73" stroke-opacity="0.2"/>
+
+  <text x="400" y="88" text-anchor="middle" font-family="Georgia, serif" font-size="14" letter-spacing="3" fill="#0E72B3">PROMPT ENGINEERING · 3 TASKS × 3 LEVELS</text>
+  <text x="400" y="132" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="bold" fill="#0A3652">Khung C.R.E.A.T.E Học Thuật</text>
+
+  <!-- 3 Level progression boxes -->
+  <g transform="translate(70, 178)">
+    <rect x="0" y="0" width="195" height="128" rx="10" fill="#FFFFFF" stroke="#30AFFF" stroke-opacity="0.45"/>
+    <text x="20" y="34" font-family="Georgia, serif" font-size="15" font-style="italic" fill="#0E72B3">Cấp độ 01</text>
+    <text x="20" y="62" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#0A3652">Cơ bản</text>
+    <text x="20" y="88" font-family="sans-serif" font-size="12" fill="#2B5268">Zero-shot ngắn gọn</text>
+    <text x="20" y="106" font-family="sans-serif" font-size="12" fill="#527B91">Thiếu bối cảnh &amp; ràng buộc</text>
+  </g>
+
+  <text x="284" y="248" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#30AFFF">→</text>
+
+  <g transform="translate(303, 178)">
+    <rect x="0" y="0" width="195" height="128" rx="10" fill="#C4F7CA" fill-opacity="0.55" stroke="#30AFFF" stroke-opacity="0.6"/>
+    <text x="20" y="34" font-family="Georgia, serif" font-size="15" font-style="italic" fill="#0E72B3">Cấp độ 02</text>
+    <text x="20" y="62" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#0A3652">Cải tiến</text>
+    <text x="20" y="88" font-family="sans-serif" font-size="12" fill="#2B5268">Có vai trò &amp; dàn ý rõ</text>
+    <text x="20" y="106" font-family="sans-serif" font-size="12" fill="#527B91">Định hướng đúng đối tượng</text>
+  </g>
+
+  <text x="517" y="248" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#0A3652">→</text>
+
+  <g transform="translate(535, 178)">
+    <rect x="0" y="0" width="195" height="128" rx="10" fill="#0E6BA8"/>
+    <text x="20" y="34" font-family="Georgia, serif" font-size="15" font-style="italic" fill="#92EEFF">Cấp độ 03</text>
+    <text x="20" y="62" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#FFFFFF">Nâng cao</text>
+    <text x="20" y="88" font-family="sans-serif" font-size="12" fill="#F4FCFF">Role + Chain-of-Thought</text>
+    <text x="20" y="106" font-family="sans-serif" font-size="12" fill="#D8FFC5">Template + Chống ảo giác</text>
+  </g>
+
+  <text x="400" y="368" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#0A3652">Context · Role · Explicit Task · Algorithmic Thinking · Template · Expectations</text>
+</svg>

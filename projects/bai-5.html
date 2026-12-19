@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 5: Sáng tạo nội dung số với AI tạo sinh — Lê Gia Hân</title>
+  <meta name="description" content="Báo cáo dự án thực hành Bài 5 (Mục 5.4): Ứng dụng 4 công cụ AI tạo sinh thiết kế Infographic 'Sống Xanh Thời Đại Số — 5 Thói Quen Nhỏ Giảm Dấu Chân Carbon Mỗi Ngày'." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand__title">Lê Gia Hân</span>
+        <span class="brand__subtitle">MSV: 26000399 · K71 Tài năng Vật lý học · HUS</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Mở menu điều hướng">Menu ☰</button>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a href="../index.html" class="nav-link">01. Giới thiệu</a>
+        <a href="../projects.html" class="nav-link is-active">02. Dự án (6 Bài tập)</a>
+        <a href="../reflection.html" class="nav-link">03. Tổng kết</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== PAGE HERO ==================== -->
+    <section class="page-hero">
+      <div class="undertone-dots undertone-dots--tr"></div>
+      <div class="container reveal">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Trang Giới thiệu</a>
+          <span class="breadcrumb__sep">/</span>
+          <a href="../projects.html">Trang Dự án</a>
+          <span class="breadcrumb__sep">/</span>
+          <span>Bài 05 (Mục 5.4)</span>
+        </nav>
+
+        <div class="page-hero__meta">
+          <span class="tag tag--plum">Bài tập 2 · Bài 5</span>
+          <span class="tag">Mục 5.4: Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</span>
+          <span class="tag">4 Công cụ AI · 5 Prompts · 65% Đóng góp Cá nhân</span>
+        </div>
+
+        <h1>Sáng tạo nội dung số</h1>
+        <p class="page-hero__desc">
+          <strong>Dự án truyền thông số:</strong> <em>“Sống Xanh Thời Đại Số — 5 Thói Quen Nhỏ Giảm Dấu Chân Carbon Mỗi Ngày”</em> — Kết hợp đồng sáng tạo giữa <strong>ChatGPT (GPT-4o)</strong>, <strong>Google Gemini</strong>, <strong>Stable Diffusion (yeri.ai)</strong> và <strong>Canva AI (Magic Studio)</strong> để xây dựng ấn phẩm Infographic khổ dọc (9:16) kèm hậu kỳ biên tập chuyên sâu.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== LESSON CONTENT ==================== -->
+    <section class="section">
+      <div class="container lesson-layout">
+
+        <!-- MỤC LỤC BÀI TẬP -->
+        <aside class="lesson-toc reveal">
+          <p class="lesson-toc__title">Nội dung Bài 05</p>
+          <ul>
+            <li><a href="#tong-quan">1. Tổng quan &amp; 4 công cụ AI</a></li>
+            <li><a href="#san-pham-hoan-thien">2. Trưng bày Infographic (Trước &amp; Sau sửa)</a></li>
+            <li><a href="#quy-trinh-3-giai-doan">3. Nhật ký 5 Prompt &amp; Quy trình 3 giai đoạn</a></li>
+            <li><a href="#ty-le-dong-gop">4. Minh bạch tỷ lệ đóng góp (35% AI vs 65% Cá nhân)</a></li>
+            <li><a href="#so-sanh-cong-cu">5. Đánh giá chuyên sâu 4 công cụ AI</a></li>
+            <li><a href="#phan-bien-dao-duc">6. Vai trò của AI &amp; Vấn đề đạo đức</a></li>
+            <li><a href="#dinh-kem">7. Hồ sơ minh chứng &amp; Tệp báo cáo</a></li>
+          </ul>
+        </aside>
+
+        <div>
+          <!-- ==================== 1. TỔNG QUAN DỰ ÁN & 4 CÔNG CỤ AI ==================== -->
+          <section id="tong-quan" class="content-block reveal">
+            <h2 class="content-block__title">1. Tổng quan dự án &amp; Hệ sinh thái 4 công cụ AI tạo sinh</h2>
+            <p>
+              Trong bối cảnh biến đổi khí hậu và xu hướng tiêu dùng số tăng mạnh, sinh viên đã có nhận thức về bảo vệ môi trường nhưng vẫn tồn tại khoảng cách giữa nhận thức và hành động cụ thể. Dự án xây dựng bộ sản phẩm truyền thông số gồm <strong>01 Infographic dạng dọc (tỉ lệ 9:16)</strong> tối ưu cho mạng xã hội và <strong>01 bài viết truyền thông ngắn (350–400 từ)</strong>, phối hợp <strong>04 công cụ AI tạo sinh</strong> (vượt mốc yêu cầu tối thiểu 3 công cụ):
+            </p>
+
+            <div class="table-wrap" style="margin-top: 1.25rem;">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th style="width: 155px;">Nhóm chức năng</th>
+                    <th style="width: 175px;">Công cụ AI sử dụng</th>
+                    <th>Vai trò trong dự án</th>
+                    <th>Đầu ra trung gian</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>AI tạo văn bản (1)</strong></td>
+                    <td><strong>ChatGPT (GPT-4o)</strong></td>
+                    <td>Phác thảo cấu trúc nội dung, gợi ý góc tiếp cận truyền thông, viết nháp thông điệp ngắn gọn.</td>
+                    <td>Dàn ý 5 thói quen sống xanh &amp; bản nháp nội dung bài viết.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>AI tạo văn bản (2)</strong></td>
+                    <td><strong>Google Gemini</strong></td>
+                    <td>Kiểm chứng chéo thông tin, đề xuất số liệu thực tế về dấu chân carbon số, tối ưu tiêu đề thu hút.</td>
+                    <td>Danh sách số liệu tham khảo &amp; 5 phương án tiêu đề (Hook).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>AI tạo hình ảnh</strong></td>
+                    <td><strong>Stable Diffusion (yeri.ai)</strong></td>
+                    <td>Tạo nhân vật trung tâm &amp; bộ 5 biểu tượng (icon) minh họa đồng nhất phong cách <em>Flat Vector</em> hiện đại.</td>
+                    <td>Bộ hình minh họa gốc không nền / nền sáng đồng bộ màu sắc.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>AI hỗ trợ thiết kế</strong></td>
+                    <td><strong>Canva AI (Magic Studio)</strong></td>
+                    <td>Gợi ý bố cục Infographic (<em>Magic Design</em>), tách nền (<em>Background Remover</em>) và mở rộng/chỉnh ảnh (<em>Magic Edit</em>).</td>
+                    <td>Khung bố cục sơ bộ trước khi tinh chỉnh thủ công thành ấn phẩm cuối.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ==================== 2. TRƯNG BÀY SẢN PHẨM INFOGRAPHIC (TRƯỚC & SAU KHI SỬA) ==================== -->
+          <section id="san-pham-hoan-thien" class="content-block reveal">
+            <h2 class="content-block__title">2. Trưng bày sản phẩm Infographic hoàn thiện (So sánh Trước &amp; Sau hậu kỳ)</h2>
+            <p style="margin-bottom: 1.15rem;">
+              Bố cục ban đầu do Canva Magic Design đề xuất chưa có phân cấp rõ, khoảng trắng hơi chật và bị lỗi dấu tiếng Việt. Vì vậy mình tự thiết kế lại trên <strong>60% bố cục</strong>: chuyển sang lưới 12 cột, dùng cặp font tiếng Việt (<em>Montserrat Bold</em> và <em>Be Vietnam Pro</em>), sắp xếp lại thứ tự đọc và thêm phần chân trang ghi rõ nguồn tham khảo (ADEME, IEA, Carbon Trust, UNEP). Nhấn vào từng ảnh để phóng to xem chi tiết:
+            </p>
+
+            <div class="compare-grid">
+              <div class="compare-panel">
+                <span class="tag" style="margin-bottom: 0.75rem;">Phiên bản trung gian · Trước khi sửa</span>
+                <figure class="screenshot-figure" style="margin: 0;">
+                  <img src="../assets/images/bai-5/image4.jpg" alt="Infographic Sống Xanh Từ Màn Hình Đến Đời Thực — Phiên bản trung gian trước khi hậu kỳ" data-lightbox="../assets/images/bai-5/image4.jpg" style="max-height: 520px; background: #fff;" />
+                  <figcaption>Hình 5.1 — Bản phác thảo sơ bộ xuất ra từ AI trước khi tinh chỉnh typography và chân trang.</figcaption>
+                </figure>
+              </div>
+
+              <div class="compare-panel compare-panel--improved">
+                <span class="tag tag--plum" style="margin-bottom: 0.75rem;">Sản phẩm hoàn thiện · Sau khi biên tập</span>
+                <figure class="screenshot-figure" style="margin: 0;">
+                  <img src="../assets/images/bai-5/image5.jpg" alt="Infographic Sống Xanh Từ Màn Hình Đến Đời Thực — Sản phẩm hoàn thiện cuối cùng sau khi chỉnh sửa thủ công" data-lightbox="../assets/images/bai-5/image5.jpg" style="max-height: 520px; background: #fff;" />
+                  <figcaption>Hình 5.2 — Ấn phẩm Infographic hoàn thiện: đồng bộ màu xanh rêu – kem, font tiếng Việt sắc nét và thanh nguồn chân trang.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== 3. NHẬT KÝ 5 PROMPT & QUY TRÌNH 3 GIAI ĐOẠN ==================== -->
+          <section id="quy-trinh-3-giai-doan" class="content-block reveal">
+            <h2 class="content-block__title">3. Chi tiết quá trình sử dụng AI, 5 Prompt &amp; Tích hợp sáng tạo</h2>
+            <p style="margin-bottom: 1.25rem;">
+              Toàn bộ câu lệnh được thiết kế theo cấu trúc 5 thành phần chuẩn (<em>Role – Context – Task – Format – Constraints</em>), nối tiếp thành chuỗi 3 giai đoạn từ dữ liệu thô → tài nguyên hình ảnh → ấn phẩm hoàn chỉnh:
+            </p>
+
+            <div class="practice-group">
+              <!-- Giai đoạn 1 -->
+              <article class="step-card">
+                <div class="step-card__header">
+                  <span class="step-badge">Giai đoạn 01 · Nội dung</span>
+                  <h3>Nghiên cứu, lên ý tưởng &amp; kiểm chứng số liệu (ChatGPT + Google Gemini)</h3>
+                </div>
+
+                <div class="code-box">
+                  <div class="code-box__header">
+                    <span>Prompt 1 — ChatGPT (GPT-4o): Tạo khung nội dung 5 thói quen sống xanh</span>
+                    <button class="copy-btn" type="button">Sao chép</button>
+                  </div>
+                  <pre>Đóng vai chuyên gia truyền thông về phát triển bền vững. Tôi đang thiết kế một Infographic khổ dọc (9:16) cho sinh viên Việt Nam (18–24 tuổi) với chủ đề 'Sống Xanh Thời Đại Số – 5 Thói Quen Nhỏ Giảm Dấu Chân Carbon Mỗi Ngày'. Hãy đề xuất 5 thói quen thực tế (kết hợp cả thói quen số như dọn email/đám mây và thói quen hằng ngày). Với mỗi thói quen, trình bày dưới dạng bảng gồm: Tên thói quen (tối đa 6 từ), Hành động cụ thể (tối đa 20 từ), và Lợi ích ước tính. Giọng văn trẻ trung, tích cực, không giáo điều.</pre>
+                </div>
+
+                <div class="code-box">
+                  <div class="code-box__header">
+                    <span>Prompt 2 — Google Gemini: Kiểm chứng chéo số liệu CO2 &amp; tối ưu 5 tiêu đề Hook</span>
+                    <button class="copy-btn" type="button">Sao chép</button>
+                  </div>
+                  <pre>Tôi đang biên tập Infographic về giảm dấu chân carbon cho sinh viên Việt Nam. Hãy kiểm chứng và cung cấp số liệu khoa học đáng tin cậy (kèm tên nguồn/tổ chức uy tín) về lượng khí thải CO2 của: (1) lưu trữ email rác/ảnh trùng lặp trên đám mây, (2) xem video trực tuyến ở độ phân giải 4K so với HD, và (3) sử dụng ly nhựa dùng một lần. Đồng thời, đề xuất 5 tiêu đề chính ngắn gọn, gây ấn tượng mạnh cho Infographic.</pre>
+                </div>
+
+                <p class="step-card__desc" style="margin-top: 0.85rem;">
+                  <strong>Cách mình chỉnh sửa:</strong> (1) Bỏ bớt các thói quen quá quen thuộc, giữ lại 2 thói quen số (dọn email/cloud và tắt tự động phát 4K) kết hợp 3 thói quen đời sống sinh viên; (2) Đối chiếu nguồn gốc số liệu từ Gemini và bỏ hết thông tin chưa có nguồn xác thực; (3) Viết lại lời dẫn tự nhiên dưới 15 từ/mục để dễ đọc lướt.
+                </p>
+
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                  <a href="https://drive.google.com/drive/folders/1vHceWD5gRFk_VaVwrFsbR9sb1JsvdYpz?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Xem minh chứng đầy đủ Prompt 1 (Drive) ↗</a>
+                  <a href="https://drive.google.com/drive/folders/15EzO4sGxVUz_Z9KT1KFWAsCwd-v-uGP0?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Xem minh chứng đầy đủ Prompt 2 (Drive) ↗</a>
+                </div>
+              </article>
+
+              <!-- Giai đoạn 2 -->
+              <article class="step-card">
+                <div class="step-card__header">
+                  <span class="step-badge">Giai đoạn 02 · Hình ảnh</span>
+                  <h3>Sáng tạo hệ thống hình minh họa &amp; 5 Icon vector đồng bộ (Stable Diffusion — yeri.ai)</h3>
+                </div>
+                <p class="step-card__desc">
+                  Sử dụng câu lệnh tiếng Anh quy định rõ phong cách <em>Minimalist Flat Vector Illustration</em>, mã màu thương hiệu (xanh lá rêu <code>#2E7D32</code>, xanh lam nhạt <code>#E0F2FE</code>, kem ấm <code>#FEF9C3</code>) và ràng buộc <code>no text, no watermark</code> nhằm tránh lỗi chữ biến dạng thường gặp của AI tạo ảnh.
+                </p>
+
+                <div class="code-box">
+                  <div class="code-box__header">
+                    <span>Prompt 3 — Tạo hình minh họa nhân vật sinh viên trung tâm (Seedream 4.0 lite)</span>
+                    <button class="copy-btn" type="button">Sao chép</button>
+                  </div>
+                  <pre>Minimalist flat vector illustration of a young university student happily practicing eco-friendly digital habits, holding a reusable tumbler while a glowing green leaf grows from a laptop screen, clean geometric shapes, harmonious color palette of sage green, soft teal, and warm cream, isolated on a pure white background, modern editorial infographic style, no text, no watermark, high clarity --ar 1:1</pre>
+                </div>
+
+                <div class="code-box">
+                  <div class="code-box__header">
+                    <span>Prompt 4 — Tạo bộ 5 icon đồng bộ phong cách phẳng (GPT Image 2.5)</span>
+                    <button class="copy-btn" type="button">Sao chép</button>
+                  </div>
+                  <pre>Single minimalist flat vector icon of [Greenliving: 1. a trash bin deleting spam emails with a green leaf / 2. a smartphone with eco battery mode / 3. a reusable stainless steel bottle / 4. a bicycle with a basket / 5. a power plug turned off], consistent line weight, sage green and soft teal palette, centered on pure white background, clean infographic icon style, no text, no shadow</pre>
+                </div>
+
+                <p class="step-card__desc" style="margin-top: 0.75rem;">
+                  <strong>Chỉnh sửa hậu kỳ:</strong> Mình thấy sắc độ xanh giữa icon 2 và icon 4 bị lệch nhẹ khoảng 10% nên đã chỉnh màu thủ công cho đồng bộ bảng màu, cắt bỏ viền thừa và thống nhất tỷ lệ 1:1 trước khi ghép vào bố cục.
+                </p>
+
+                <div class="screenshot-grid">
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-5/image1.png" alt="Kết quả Prompt 3 trên yeri.ai: Tạo nhân vật sinh viên sống xanh bên laptop và bình nước tái sử dụng" data-lightbox="../assets/images/bai-5/image1.png" style="background: #fff;" />
+                    <figcaption>Hình 5.3 — Kết quả chạy Prompt 3 tạo hình nhân vật trung tâm trên nền tảng yeri.ai.</figcaption>
+                  </figure>
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-5/image2.png" alt="Kết quả Prompt 4 trên yeri.ai: Tạo bộ 5 icon Flat Vector sống xanh đồng bộ" data-lightbox="../assets/images/bai-5/image2.png" style="background: #fff;" />
+                    <figcaption>Hình 5.4 — Kết quả chạy Prompt 4 tạo bộ 5 icon phẳng đồng bộ phong cách Infographic.</figcaption>
+                  </figure>
+                </div>
+              </article>
+
+              <!-- Giai đoạn 3 -->
+              <article class="step-card">
+                <div class="step-card__header">
+                  <span class="step-badge">Giai đoạn 03 · Dàn trang</span>
+                  <h3>Thiết kế bố cục &amp; hoàn thiện ấn phẩm cuối trên Canva AI (Magic Studio)</h3>
+                </div>
+
+                <div class="code-box">
+                  <div class="code-box__header">
+                    <span>Prompt 5 — Canva AI (Magic Design &amp; Magic Studio)</span>
+                    <button class="copy-btn" type="button">Sao chép</button>
+                  </div>
+                  <pre>Modern vertical infographic layout about eco-friendly digital lifestyle and reducing carbon footprint, 5 numbered steps, clean white and sage green theme, modern sans-serif typography, minimalist style for young adults</pre>
+                </div>
+
+                <div class="screenshot-grid" style="margin-top: 1rem;">
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-5/image3.png" alt="Giao diện chạy Prompt 5 trên Canva AI tạo bố cục Infographic 5 bước sống xanh" data-lightbox="../assets/images/bai-5/image3.png" style="background: #fff;" />
+                    <figcaption>Hình 5.5 — Giao diện thực thi Prompt 5 kết hợp nội dung tiếng Việt trên Canva AI trước khi tinh chỉnh thủ công.</figcaption>
+                  </figure>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ==================== 4. ĐÁNH GIÁ TỶ LỆ TÍCH HỢP GIỮA AI VÀ CÁ NHÂN ==================== -->
+          <section id="ty-le-dong-gop" class="content-block reveal">
+            <h2 class="content-block__title">4. Minh bạch tỷ lệ đóng góp: Công cụ AI (35%) vs. Sáng tạo Cá nhân (65%)</h2>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Hạng mục công việc</th>
+                    <th style="width: 115px;">Đóng góp AI</th>
+                    <th style="width: 135px;">Đóng góp Cá nhân</th>
+                    <th>Mô tả phần sáng tạo &amp; biên tập của cá nhân</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Ý tưởng &amp; Cấu trúc nội dung</strong></td>
+                    <td>35%</td>
+                    <td><strong>65%</strong></td>
+                    <td>Xác định insight Gen Z, chọn góc tiếp cận “carbon số”, kiểm chứng nguồn gốc số liệu, cắt gọt từ ngữ tự nhiên.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Hình ảnh minh họa &amp; Icon</strong></td>
+                    <td>55%</td>
+                    <td><strong>45%</strong></td>
+                    <td>Thiết kế prompt chuẩn phong cách, sàng lọc loại bỏ ảnh lỗi, chỉnh đồng bộ sắc độ màu và cắt ghép.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Bố cục, Typography &amp; Màu sắc</strong></td>
+                    <td>30%</td>
+                    <td><strong>70%</strong></td>
+                    <td>Phá vỡ template mặc định của Canva AI, xây dựng lưới bố cục 12 cột, chọn font tiếng Việt chuẩn, tạo phân cấp thị giác.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Kiểm duyệt &amp; Hoàn thiện cuối</strong></td>
+                    <td>20%</td>
+                    <td><strong>80%</strong></td>
+                    <td>Rà soát lỗi chính tả, kiểm tra độ tương phản trên màn hình điện thoại, hoàn thiện bài viết truyền thông đi kèm.</td>
+                  </tr>
+                  <tr style="background: rgba(113, 59, 75, 0.07);">
+                    <td><strong>TỔNG TRUNG BÌNH DỰ ÁN</strong></td>
+                    <td><strong>35%</strong> (Dưới 50%)</td>
+                    <td><strong style="color: var(--color-plum);">65% (Trên 50%)</strong></td>
+                    <td><strong>Con người giữ vai trò biên tập, định hướng thẩm mỹ và chịu trách nhiệm học thuật cao nhất.</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ==================== 5. SO SÁNH CHUYÊN SÂU 4 CÔNG CỤ AI ==================== -->
+          <section id="so-sanh-cong-cu" class="content-block reveal">
+            <h2 class="content-block__title">5. So sánh và phân tích chuyên sâu 4 công cụ AI tạo sinh</h2>
+
+            <div class="table-wrap" style="margin-bottom: 1.25rem;">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th style="width: 155px;">Công cụ AI</th>
+                    <th style="width: 85px;">Điểm</th>
+                    <th>Điểm mạnh nổi bật (AI làm tốt)</th>
+                    <th>Hạn chế cốt lõi (AI còn yếu)</th>
+                    <th>Ví dụ thực tế trong dự án</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>ChatGPT (GPT-4o)</strong></td>
+                    <td><strong>8.5 / 10</strong></td>
+                    <td>Tư duy cấu trúc mạch lạc, đa dạng góc nhìn, tuân thủ tốt định dạng bảng/gạch đầu dòng.</td>
+                    <td>Dễ tạo “văn phong AI” khuôn mẫu, đôi khi tự ước lượng số liệu thiếu dẫn chứng.</td>
+                    <td>Tạo bảng 5 thói quen chỉ trong 15 giây, nhưng số liệu tiết kiệm CO2 cần kiểm chứng lại.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Google Gemini</strong></td>
+                    <td><strong>8.5 / 10</strong></td>
+                    <td>Tổng hợp thông tin thực tế tốt, gợi ý nguồn tham khảo uy tín; tiếng Việt tự nhiên, giàu sắc thái.</td>
+                    <td>Đôi khi câu trả lời quá dài dòng, cần ràng buộc chặt số lượng từ cho Infographic.</td>
+                    <td>Cung cấp dẫn chứng về phát thải video 4K và đề xuất tiêu đề bắt mắt hơn ChatGPT.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Stable Diffusion (yeri.ai)</strong></td>
+                    <td><strong>9.0 / 10</strong></td>
+                    <td>Tốc độ trực quan hóa ý tưởng vượt trội, chất lượng thẩm mỹ cao, tạo phong cách vector hiện đại nhanh chóng.</td>
+                    <td>Khó giữ đồng nhất 100% chi tiết giữa nhiều ảnh riêng lẻ; dễ lỗi chữ và chi tiết nhỏ thừa.</td>
+                    <td>Lần tạo đầu bị thừa chi tiết nền và lệch tông xanh ở icon số 2, phải tinh chỉnh prompt 2 lần.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Canva AI (Magic Studio)</strong></td>
+                    <td><strong>8.5 / 10</strong></td>
+                    <td>Tích hợp mượt vào quy trình thiết kế; tách nền và gợi ý bố cục rút ngắn 50% thời gian dựng khung.</td>
+                    <td>Bố cục tự động còn rập khuôn, chưa tối ưu hoàn toàn cho phông chữ tiếng Việt có dấu.</td>
+                    <td>Tách nền 5 icon chính xác trong 10 giây, nhưng bố cục Magic Design bị lỗi vỡ dòng tiếng Việt.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card">
+              <span class="eyebrow" style="margin-bottom: 0.35rem;">Nhận định từ thực nghiệm</span>
+              <p style="font-size: 0.88rem;">
+                Không có một công cụ AI đơn lẻ nào đủ sức thay thế toàn bộ chuỗi sáng tạo: nhóm AI văn bản (<strong>ChatGPT, Gemini</strong>) xuất sắc ở khâu mở rộng tư duy (<em>divergent thinking</em>) và cấu trúc hóa; nhóm AI thị giác (<strong>Stable Diffusion</strong>) giải phóng rào cản vẽ minh họa nhưng đòi hỏi kỹ thuật prompt chặt và hậu kỳ đồng bộ; còn <strong>Canva AI</strong> tối ưu các tác vụ lặp lại trong khi gu thẩm mỹ và trải nghiệm đọc vẫn hoàn toàn phụ thuộc vào con mắt thiết kế của con người.
+              </p>
+            </div>
+          </section>
+
+          <!-- ==================== 6. PHÂN TÍCH PHẢN BIỆN & VẤN ĐỀ ĐẠO ĐỨC ==================== -->
+          <section id="phan-bien-dao-duc" class="content-block reveal">
+            <h2 class="content-block__title">6. Cách AI tái định hình quy trình sáng tạo &amp; 4 vấn đề đạo đức cốt lõi</h2>
+
+            <div class="card" style="margin-bottom: 1.5rem;">
+              <span class="eyebrow" style="margin-bottom: 0.35rem;">Chuyển dịch sang mô hình Co-Creation Loop</span>
+              <p style="font-size: 0.9rem;">
+                Trước khi dùng AI, mình thường mất khoảng <strong>60% thời gian</strong> cho việc tìm tài liệu rời rạc và tự vẽ hoặc tìm hình minh họa. Sau khi kết hợp 4 công cụ AI, quy trình làm việc nhanh hơn nhiều ở bước dựng bản nháp để mình tập trung vào thông điệp, kiểm chứng số liệu và chỉnh sửa bố cục.
+              </p>
+            </div>
+
+            <div class="grid-2">
+              <article class="card">
+                <div class="card__number">01</div>
+                <h4 class="card__title">Bản quyền &amp; Quyền sở hữu trí tuệ</h4>
+                <p style="font-size: 0.86rem;">Tuyệt đối không dùng prompt sao chép trực tiếp tên phong cách của một họa sĩ cá nhân nào để tránh tranh chấp đạo đức nghề nghiệp; chỉ sử dụng thuật ngữ mỹ thuật phổ quát (<em>minimalist flat vector</em>).</p>
+              </article>
+
+              <article class="card">
+                <div class="card__number">02</div>
+                <h4 class="card__title">Ảo giác thông tin &amp; Trách nhiệm kiểm chứng</h4>
+                <p style="font-size: 0.86rem;">Áp dụng nguyên tắc bắt buộc <strong>“AI gợi ý, Con người xác thực”</strong> — đối chiếu chéo mọi thống kê môi trường từ nguồn khoa học uy tín trước khi xuất bản để tránh phát tán tin sai lệch.</p>
+              </article>
+
+              <article class="card">
+                <div class="card__number">03</div>
+                <h4 class="card__title">Thiên kiến thuật toán &amp; Tính nguyên bản</h4>
+                <p style="font-size: 0.86rem;">Lạm dụng gợi ý mặc định khiến nội dung rơi vào sự đồng nhất nhàm chán, thiếu bản sắc văn hóa Việt Nam. Duy trì tỷ lệ biên tập cá nhân <strong>trên 60%</strong> là hàng rào bảo vệ tính nguyên bản.</p>
+              </article>
+
+              <article class="card">
+                <div class="card__number">04</div>
+                <h4 class="card__title">Minh bạch &amp; Trung thực học thuật</h4>
+                <p style="font-size: 0.86rem;">Công khai đầy đủ nhật ký 5 Prompt, các bản trung gian và tỷ lệ đóng góp 35% AI – 65% Cá nhân, không đánh tráo sản phẩm có AI hỗ trợ thành lao động thủ công 100%.</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- ==================== 7. HỒ SƠ MINH CHỨNG & ĐÍNH KÈM ==================== -->
+          <section id="dinh-kem" class="content-block reveal">
+            <h2 class="content-block__title">7. Kết luận &amp; Hệ thống tệp sản phẩm đính kèm</h2>
+            <p class="quote-serif" style="font-size: 1.12rem; margin-bottom: 1.35rem; padding-left: 1rem; border-left: 2px solid var(--color-plum);">
+              “AI tạo sinh không phải là công cụ thay thế tư duy sáng tạo của con người, mà là đòn bẩy khuếch đại năng lực cho những người biết đặt câu hỏi đúng, có tư duy phản biện sắc bén và giữ vững chuẩn mực đạo đức nghề nghiệp.”
+            </p>
+
+            <div class="attachment-list">
+              <a href="../assets/docs/BaiTap5_5.4_SangTaoNoiDungSo_AI_LeGiaHan.docx" download class="attachment-item">
+                <div class="attachment-item__meta">
+                  <span>Báo cáo dự án gốc (.docx)</span>
+                  <strong>Báo cáo Ứng dụng AI sáng tạo nội dung số — Lê Gia Hân</strong>
+                </div>
+                <span>↓</span>
+              </a>
+              <a href="../assets/images/bai-5/image5.jpg" download="Infographic_SongXanhThoiDaiSo_LeGiaHan.jpg" class="attachment-item">
+                <div class="attachment-item__meta">
+                  <span>Ấn phẩm hoàn thiện (.jpg)</span>
+                  <strong>Tải Infographic “Sống Xanh Từ Màn Hình Đến Đời Thực”</strong>
+                </div>
+                <span>↓</span>
+              </a>
+              <a href="https://drive.google.com/drive/folders/1vHceWD5gRFk_VaVwrFsbR9sb1JsvdYpz?usp=sharing" target="_blank" rel="noopener noreferrer" class="attachment-item">
+                <div class="attachment-item__meta">
+                  <span>Minh chứng Prompt 1 (Google Drive)</span>
+                  <strong>Kết quả phác thảo nội dung từ ChatGPT (GPT-4o)</strong>
+                </div>
+                <span>↗</span>
+              </a>
+              <a href="https://drive.google.com/drive/folders/15EzO4sGxVUz_Z9KT1KFWAsCwd-v-uGP0?usp=sharing" target="_blank" rel="noopener noreferrer" class="attachment-item">
+                <div class="attachment-item__meta">
+                  <span>Minh chứng Prompt 2 (Google Drive)</span>
+                  <strong>Kết quả kiểm chứng số liệu &amp; Hook từ Google Gemini</strong>
+                </div>
+                <span>↗</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- ĐIỀU HƯỚNG BÀI TRƯỚC / BÀI TIẾP -->
+          <nav class="lesson-pagination" aria-label="Điều hướng bài tập">
+            <a href="bai-4.html" class="page-nav-card">
+              <span>← Bài trước</span>
+              <strong>Bài 4: Giao tiếp và hợp tác trong môi trường số</strong>
+            </a>
+            <a href="bai-6.html" class="page-nav-card page-nav-card--next">
+              <span>Bài tiếp theo →</span>
+              <strong>Bài 6: An toàn và liêm chính học thuật</strong>
+            </a>
+          </nav>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>© 2026 Lê Gia Hân (MSV: 26000399 · K71 Tài năng Vật lý học) · Bài 5 (Mục 5.4)</span>
+        <a href="../projects.html" style="color: var(--color-plum); font-weight: 500;">Xem toàn bộ 6 Bài tập →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

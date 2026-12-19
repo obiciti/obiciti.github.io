@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 3: Kỹ thuật viết Prompt hiệu quả trong học tập — Lê Gia Hân</title>
+  <meta name="description" content="Báo cáo thực hành Bài 3 (Mục 3.4): Thiết kế, thử nghiệm 3 cấp độ Prompt (Cơ bản, Cải tiến, Nâng cao) cho 3 tác vụ học tập phổ biến và đúc kết khung C.R.E.A.T.E." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand__title">Lê Gia Hân</span>
+        <span class="brand__subtitle">MSV: 26000399 · K71 Tài năng Vật lý học · HUS</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Mở menu điều hướng">Menu ☰</button>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a href="../index.html" class="nav-link">01. Giới thiệu</a>
+        <a href="../projects.html" class="nav-link is-active">02. Dự án (6 Bài tập)</a>
+        <a href="../reflection.html" class="nav-link">03. Tổng kết</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== PAGE HERO ==================== -->
+    <section class="page-hero">
+      <div class="undertone-dots undertone-dots--tr"></div>
+      <div class="container reveal">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Trang Giới thiệu</a>
+          <span class="breadcrumb__sep">/</span>
+          <a href="../projects.html">Trang Dự án</a>
+          <span class="breadcrumb__sep">/</span>
+          <span>Bài 03 (Mục 3.4)</span>
+        </nav>
+
+        <div class="page-hero__meta">
+          <span class="tag tag--plum">Bài tập 2 · Bài 3</span>
+          <span class="tag">Mục 3.4: Viết Prompt hiệu quả cho các tác vụ học tập</span>
+          <span class="tag">3 Tác vụ × 3 Cấp độ (9 Prompts) · Khung C.R.E.A.T.E</span>
+        </div>
+
+        <h1>Tổng quan về trí tuệ nhân tạo</h1>
+        <p class="page-hero__desc">
+          <strong>Báo cáo thực hành Prompt Engineering trong học tập:</strong> Thiết kế và thực nghiệm 3 cấp độ câu lệnh (<em>Cơ bản → Cải tiến → Nâng cao</em>) trên 3 tác vụ học thuật đặc trưng (Tóm tắt bài báo hạt nhân CERN, Giải thích bản chất Đạo hàm trong Giải tích, và Thiết kế bộ câu hỏi Python theo thang đo Bloom), từ đó lý giải cơ chế hoạt động của LLM và đúc kết khung cấu trúc <strong>C.R.E.A.T.E</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== LESSON CONTENT ==================== -->
+    <section class="section">
+      <div class="container lesson-layout">
+
+        <!-- MỤC LỤC BÀI TẬP -->
+        <aside class="lesson-toc reveal">
+          <p class="lesson-toc__title">Nội dung Bài 03</p>
+          <ul>
+            <li><a href="#phan-1-tac-vu">I. Phân tích 3 tác vụ học tập</a></li>
+            <li><a href="#tac-vu-1">II.1. Tác vụ 1: Tóm tắt bài báo CERN</a></li>
+            <li><a href="#tac-vu-2">II.2. Tác vụ 2: Giải thích Đạo hàm</a></li>
+            <li><a href="#tac-vu-3">II.3. Tác vụ 3: Câu hỏi ôn tập Python</a></li>
+            <li><a href="#phan-4-ly-giai">III. Tại sao Prompt nâng cao vượt trội?</a></li>
+            <li><a href="#phan-5-nguyen-tac">IV. Khung C.R.E.A.T.E &amp; 5 Nguyên tắc</a></li>
+            <li><a href="#dinh-kem">V. Kết luận &amp; Minh chứng đính kèm</a></li>
+          </ul>
+        </aside>
+
+        <div>
+          <!-- ==================== PHẦN I: LỰA CHỌN & PHÂN TÍCH 3 TÁC VỤ HỌC TẬP ==================== -->
+          <section id="phan-1-tac-vu" class="content-block reveal">
+            <h2 class="content-block__title">I. Lựa chọn và phân tích bản chất 3 tác vụ học tập</h2>
+            <p style="margin-bottom: 1.25rem;">
+              Để tận dụng tối đa khả năng của các mô hình ngôn ngữ lớn (LLM) trong học tập đại học, mình chọn 3 tác vụ quen thuộc với các mục tiêu và thách thức khác nhau:
+            </p>
+
+            <div class="grid-3">
+              <!-- Tác vụ 1 -->
+              <article class="card" style="padding: 1.45rem;">
+                <span class="tag tag--plum" style="margin-bottom: 0.65rem;">Tác vụ 01 · Đọc học thuật</span>
+                <h3 style="font-size: 1.35rem; margin-bottom: 0.5rem;">Tóm tắt bài đọc &amp; tài liệu khoa học</h3>
+                <p style="font-size: 0.85rem;"><strong>Chủ đề:</strong> Phân tích bài báo khoa học về phát hiện dấu hiệu phân rã hạt cực hiếm tại CERN.</p>
+                <p style="font-size: 0.85rem;"><strong>Mục tiêu:</strong> Nắm nhanh câu hỏi nghiên cứu, phương pháp, số liệu định lượng và hạn chế mà không phải đọc lặp lại toàn văn.</p>
+                <p style="font-size: 0.83rem; color: var(--color-rose); margin-top: 0.5rem;">
+                  <strong>Rủi ro / Điểm trừ cần kiểm soát:</strong> AI dễ tự suy diễn thêm số liệu ngoài bài gốc, bỏ sót giả định thực nghiệm hoặc chỉ diễn đạt lại bề nổi mà thiếu đánh giá đóng góp mới.
+                </p>
+              </article>
+
+              <!-- Tác vụ 2 -->
+              <article class="card" style="padding: 1.45rem;">
+                <span class="tag tag--plum" style="margin-bottom: 0.65rem;">Tác vụ 02 · Hiểu khái niệm</span>
+                <h3 style="font-size: 1.35rem; margin-bottom: 0.5rem;">Giải thích một khái niệm phức tạp</h3>
+                <p style="font-size: 0.85rem;"><strong>Chủ đề:</strong> Bản chất của khái niệm <strong>Đạo hàm</strong> trong Giải tích (gắn với chuyển động Vật lý).</p>
+                <p style="font-size: 0.85rem;"><strong>Mục tiêu:</strong> Hiểu thấu bản chất toán học từ tỷ số biến thiên trung bình, phép lấy giới hạn đến vận tốc tức thời và hệ số góc tiếp tuyến.</p>
+                <p style="font-size: 0.83rem; color: var(--color-rose); margin-top: 0.5rem;">
+                  <strong>Thách thức sư phạm:</strong> AI thường hoặc ví von quá sơ sài làm mất cơ sở toán học, hoặc lạm dụng ký hiệu hàn lâm và đưa ngay công thức tính mà bỏ qua quá trình hình thành giới hạn.
+                </p>
+              </article>
+
+              <!-- Tác vụ 3 -->
+              <article class="card" style="padding: 1.45rem;">
+                <span class="tag tag--plum" style="margin-bottom: 0.65rem;">Tác vụ 03 · Tự lượng giá</span>
+                <h3 style="font-size: 1.35rem; margin-bottom: 0.5rem;">Tạo bộ câu hỏi ôn tập theo thang nhận thức</h3>
+                <p style="font-size: 0.85rem;"><strong>Chủ đề:</strong> Lập trình <strong>Python</strong> cơ bản (kiểu dữ liệu, vòng lặp, hàm và phân tích/sửa lỗi).</p>
+                <p style="font-size: 0.85rem;"><strong>Mục tiêu:</strong> Tự kiểm tra năng lực đọc hiểu code, chẩn đoán nguyên nhân gây lỗi (debugging) và chọn hướng khắc phục tối ưu.</p>
+                <p style="font-size: 0.83rem; color: var(--color-rose); margin-top: 0.5rem;">
+                  <strong>Thách thức thiết kế đề:</strong> AI mặc định sinh câu hỏi học thuộc định nghĩa, phương án nhiễu quá ngây ngô dễ loại trừ, thiếu tình huống lỗi thực tế.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <!-- ==================== PHẦN II.1: TÁC VỤ 1 (3 PROMPTS + BẢNG SO SÁNH + LINK DRIVE) ==================== -->
+          <section id="tac-vu-1" class="content-block reveal">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.55rem; margin-bottom: 1.15rem;">
+              <h2 style="margin: 0;">II.1. Thực nghiệm Tác vụ 1 — Tóm tắt và phân tích bài báo khoa học (CERN)</h2>
+              <a href="https://drive.google.com/drive/folders/1p8NnjSxfFI5DmBbtqLOXg8AFZ8CHO8d9?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Mở thư mục ảnh chụp minh chứng Tác vụ 1 (Drive) ↗</a>
+            </div>
+
+            <div class="practice-group" style="margin-bottom: 1.5rem;">
+              <!-- V1 -->
+              <div class="code-box" style="margin: 0;">
+                <div class="code-box__header">
+                  <span>Phiên bản 1 — Prompt Cơ bản (Đơn giản, ngắn gọn)</span>
+                  <button class="copy-btn" type="button">Sao chép</button>
+                </div>
+                <pre>Tóm tắt bài báo khoa học sau đây giúp tôi: “CERN phát hiện dấu hiệu phân rã hạt cực hiếm: Chỉ xảy ra 1 lần trong 10 tỷ trường hợp”</pre>
+              </div>
+
+              <!-- V2 -->
+              <div class="code-box" style="margin: 0;">
+                <div class="code-box__header">
+                  <span>Phiên bản 2 — Prompt Cải tiến (Chi tiết hơn, có vai trò &amp; cấu trúc 4 phần)</span>
+                  <button class="copy-btn" type="button">Sao chép</button>
+                </div>
+                <pre>Hãy đóng vai trò là một trợ lý nghiên cứu. Đọc bài báo khoa học được cung cấp dưới đây và lập bản tóm tắt theo cấu trúc 4 phần rõ ràng:
+1. Câu hỏi nghiên cứu &amp; Mục tiêu chính.
+2. Phương pháp nghiên cứu &amp; Tập dữ liệu sử dụng.
+3. Các phát hiện cốt lõi (kèm số liệu thực nghiệm nổi bật).
+4. Hạn chế của nghiên cứu.
+Yêu cầu: văn phong khách quan, học thuật, độ dài khoảng 300 từ.
+Nội dung bài báo: “CERN phát hiện dấu hiệu phân rã hạt cực hiếm: Chỉ xảy ra 1 lần trong 10 tỷ trường hợp”</pre>
+              </div>
+
+              <!-- V3 -->
+              <div class="code-box" style="margin: 0; border-color: var(--color-plum);">
+                <div class="code-box__header" style="background: rgba(113, 59, 75, 0.14);">
+                  <span>Phiên bản 3 — Prompt Nâng cao (Role + Chain-of-Thought + Negative Constraints + Output Template)</span>
+                  <button class="copy-btn" type="button">Sao chép</button>
+                </div>
+                <pre>Bạn là người có kinh nghiệm đọc và phân tích các tài liệu nghiên cứu khoa học. Nhiệm vụ của bạn là đọc, phân tích và tóm tắt bài báo học thuật được cung cấp theo từng bước.
+
+Quy trình thực hiện:
+- Bước 1: Đọc toàn bộ nội dung để xác định giả thuyết chính và những đóng góp mới của nghiên cứu.
+- Bước 2: Đánh giá phương pháp nghiên cứu và kiểm tra các số liệu trong bảng kết quả.
+- Bước 3: Phân tích những hạn chế mà tác giả đề cập, đồng thời xem xét các điểm còn thiếu hoặc chưa được làm rõ trong quá trình thực nghiệm.
+
+Nguyên tắc cần tuân thủ:
+- Không tự suy diễn hoặc đưa ra thông tin không có trong bài báo. Nếu bài viết không đề cập đến một thông tin nào đó, hãy ghi rõ: 'Tác giả không công bố trong văn bản'.
+- Cần trích dẫn chính xác các số liệu về tỷ lệ cải thiện hoặc những chỉ số đánh giá quan trọng được nêu trong bài gốc.
+
+Định dạng đầu ra (theo cấu trúc JSON/Markdown sau):
+[TÊN BÀI BÁO] - PHÂN TÍCH TỔNG HỢP HỌC THUẬT
+- Đóng góp chính: [Tóm tắt điểm mới và đóng góp quan trọng nhất của nghiên cứu trong 1 câu]
+- Phương pháp &amp; Dữ liệu: [Trình bày ngắn gọn phương pháp nghiên cứu và quy mô dữ liệu]
+- Bằng chứng định lượng: [Liệt kê 2-3 số liệu quan trọng dùng để chứng minh kết quả nghiên cứu]
+- Hạn chế &amp; Điểm cần lưu ý: [Nêu những hạn chế của nghiên cứu hoặc các giả định có thể ảnh hưởng đến kết quả]
+
+Nội dung bài báo: “CERN phát hiện dấu hiệu phân rã hạt cực hiếm: Chỉ xảy ra 1 lần trong 10 tỷ trường hợp”.</pre>
+              </div>
+            </div>
+
+            <!-- Bảng so sánh Tác vụ 1 -->
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th style="width: 190px;">Tiêu chí đánh giá</th>
+                    <th>Phiên bản Cơ bản</th>
+                    <th>Phiên bản Cải tiến</th>
+                    <th>Phiên bản Nâng cao</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Độ chính xác thực tế &amp; Chống ảo giác</strong></td>
+                    <td>Có xu hướng thêm thắt suy luận chủ quan; trích dẫn số liệu sai lệch ngữ cảnh.</td>
+                    <td>Bám sát bài viết, nhưng đôi chỗ gộp số liệu làm mờ ý nghĩa thống kê.</td>
+                    <td>Khẳng định rõ các chỉ số không được công bố; trích dẫn nguyên văn số liệu định lượng quan trọng.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Cấu trúc &amp; Khả năng khai thác</strong></td>
+                    <td>Một đoạn văn dài liền mạch, khó tìm thông tin then chốt.</td>
+                    <td>Chia rõ các phần như mục tiêu, phương pháp, kết quả, hạn chế... dễ đọc.</td>
+                    <td>Bố cục khoa học, phân tách rạch ròi giữa đóng góp khoa học và điểm mù thực nghiệm.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Giá trị ứng dụng cho nghiên cứu</strong></td>
+                    <td>Vẫn phải đọc lại toàn bộ bài báo để lấy thông tin.</td>
+                    <td>Thích hợp để lưu trữ ghi chú tổng quan ban đầu.</td>
+                    <td>Cung cấp đầy đủ cơ sở học thuật để đưa trực tiếp vào phần tổng quan nghiên cứu (Literature Review).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ==================== PHẦN II.2: TÁC VỤ 2 (3 PROMPTS + BẢNG SO SÁNH + LINK DRIVE) ==================== -->
+          <section id="tac-vu-2" class="content-block reveal">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.55rem; margin-bottom: 1.15rem;">
+              <h2 style="margin: 0;">II.2. Thực nghiệm Tác vụ 2 — Giải thích khái niệm phức tạp (Đạo hàm)</h2>
+              <a href="https://drive.google.com/drive/folders/1ZUU-LHubL48G1z5HqNZTV-GS-pL505aj?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Mở thư mục ảnh chụp minh chứng Tác vụ 2 (Drive) ↗</a>
+            </div>
+
+            <div class="practice-group" style="margin-bottom: 1.5rem;">
+              <!-- V1 -->
+              <div class="code-box" style="margin: 0;">
+                <div class="code-box__header">
+                  <span>Phiên bản 1 — Prompt Cơ bản</span>
+                  <button class="copy-btn" type="button">Sao chép</button>
+                </div>
+                <pre>Đạo hàm trong Giải tích là gì và được sử dụng để giải quyết những bài toán nào?</pre>
+              </div>
+
+              <!-- V2 -->
+              <div class="code-box" style="margin: 0;">
+                <div class="code-box__header">
+                  <span>Phiên bản 2 — Prompt Cải tiến (Gắn đối tượng sinh viên năm nhất ngành Vật lý)</span>
+                  <button class="copy-btn" type="button">Sao chép</button>
+                </div>
+                <pre>Giải thích khái niệm đạo hàm trong Giải tích cho một sinh viên năm thứ nhất chuyên ngành Vật lý. Cấu trúc bài giải thích gồm:
+1. Ý nghĩa của đạo hàm và những vấn đề mà đạo hàm có thể giải quyết.
+2. Một ví dụ trực quan từ thực tế để minh họa ý nghĩa của đạo hàm.
+3. Mối liên hệ giữa đạo hàm, tốc độ biến thiên và hệ số góc của tiếp tuyến.
+Sử dụng giọng văn tự nhiên, dễ hiểu, có ví dụ minh họa cụ thể và hạn chế những thuật ngữ chuyên ngành không cần thiết.</pre>
+              </div>
+
+              <!-- V3 -->
+              <div class="code-box" style="margin: 0; border-color: var(--color-plum);">
+                <div class="code-box__header" style="background: rgba(113, 59, 75, 0.14);">
+                  <span>Phiên bản 3 — Prompt Nâng cao (Tiến trình sư phạm 3 giai đoạn + Bắt lỗi ngộ nhận + Câu hỏi tự kiểm tra)</span>
+                  <button class="copy-btn" type="button">Sao chép</button>
+                </div>
+                <pre>Đóng vai trò là một giảng viên Giải tích có kinh nghiệm giảng dạy cho sinh viên khối ngành Khoa học Tự nhiên. Hãy hướng dẫn tôi hiểu sâu khái niệm 'Đạo hàm' theo tiến trình gồm 3 giai đoạn:
+
+Giai đoạn 1: Trực giác đời thường (Dành cho người mới học)
+Sử dụng ví dụ về chuyển động của một vật để giải thích ý nghĩa của đạo hàm, đặc biệt là mối liên hệ giữa vận tốc tức thời và tốc độ thay đổi vị trí theo thời gian.
+
+Giai đoạn 2: Cơ chế toán học và cách hiểu trực quan
+Giải thích từng bước:
+- Bước 1: Giới thiệu tỷ số biến thiên trung bình và ý nghĩa của nó.
+- Bước 2: Giải thích quá trình lấy giới hạn khi khoảng biến thiên tiến về 0 để hình thành đạo hàm.
+- Bước 3: Làm rõ mối liên hệ giữa đạo hàm và hệ số góc của tiếp tuyến với đồ thị hàm số.
+- Bước 4: Minh họa cách tính đạo hàm bằng định nghĩa và so sánh với các công thức đạo hàm thường dùng.
+
+Giai đoạn 3: Những sai lầm thường gặp
+Chỉ ra 2 quan niệm sai lầm phổ biến mà sinh viên thường mắc phải khi học về đạo hàm, đồng thời giải thích cách phân biệt chúng.
+
+Hãy kết thúc bằng một câu hỏi vận dụng để người học tự kiểm tra xem mình đã thực sự hiểu bản chất của đạo hàm hay chưa.</pre>
+              </div>
+            </div>
+
+            <!-- Bảng so sánh Tác vụ 2 -->
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th style="width: 190px;">Tiêu chí đánh giá</th>
+                    <th>Phiên bản Cơ bản</th>
+                    <th>Phiên bản Cải tiến</th>
+                    <th>Phiên bản Nâng cao</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Khả năng giúp người học hiểu khái niệm</strong></td>
+                    <td>Giải thích khá chung chung, người học khó hình dung được bản chất và ý nghĩa của đạo hàm.</td>
+                    <td>Có ví dụ thực tế và cách giải thích trực quan, giúp người học dễ liên hệ với kiến thức đã biết.</td>
+                    <td>Kết hợp ví dụ chuyển động đời thường, giải thích toán học và các sai lầm thường gặp, giúp hiểu vấn đề sâu sắc hơn.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Độ sâu kiến thức toán học</strong></td>
+                    <td>Còn hạn chế, chủ yếu giới thiệu khái niệm mà chưa giải thích rõ cách hình thành đạo hàm.</td>
+                    <td>Làm rõ mối liên hệ giữa đạo hàm, tốc độ biến thiên và hệ số góc tiếp tuyến.</td>
+                    <td>Dẫn dắt trọn vẹn từ tỷ số biến thiên trung bình <span class="math-inline">Δy/Δx</span>, phép lấy giới hạn <span class="math-inline">Δx → 0</span> đến ý nghĩa hình học và cách tính bằng định nghĩa.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Khả năng kích thích tư duy chủ động</strong></td>
+                    <td>Chủ yếu cung cấp kiến thức một chiều, người học ít có cơ hội tự suy nghĩ.</td>
+                    <td>Nội dung được trình bày có hệ thống, giúp người học dễ theo dõi và tiếp thu.</td>
+                    <td>Chỉ ra các ngộ nhận phổ biến và đặt câu hỏi vận dụng cuối bài, khuyến khích người học tự kiểm tra mức độ hiểu bài.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ==================== PHẦN II.3: TÁC VỤ 3 (3 PROMPTS + BẢNG SO SÁNH + LINK DRIVE) ==================== -->
+          <section id="tac-vu-3" class="content-block reveal">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.55rem; margin-bottom: 1.15rem;">
+              <h2 style="margin: 0;">II.3. Thực nghiệm Tác vụ 3 — Tạo bộ câu hỏi ôn tập Python theo thang đo Bloom</h2>
+              <a href="https://drive.google.com/drive/folders/1v1a_D2e-WmdbDiZgVh3EkF2A7Rm3wW9D?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Mở thư mục ảnh chụp minh chứng Tác vụ 3 (Drive) ↗</a>
+            </div>
+
+            <div class="practice-group" style="margin-bottom: 1.5rem;">
+              <!-- V1 -->
+              <div class="code-box" style="margin: 0;">
+                <div class="code-box__header">
+                  <span>Phiên bản 1 — Prompt Cơ bản</span>
+                  <button class="copy-btn" type="button">Sao chép</button>
+                </div>
+                <pre>Tạo cho tôi 5 câu hỏi trắc nghiệm để ôn tập kiến thức Python cơ bản.</pre>
+              </div>
+
+              <!-- V2 -->
+              <div class="code-box" style="margin: 0;">
+                <div class="code-box__header">
+                  <span>Phiên bản 2 — Prompt Cải tiến (Giới hạn chủ đề &amp; yêu cầu giải thích đáp án)</span>
+                  <button class="copy-btn" type="button">Sao chép</button>
+                </div>
+                <pre>Hãy tạo 4 câu hỏi trắc nghiệm về Python, tập trung vào các nội dung: kiểu dữ liệu, vòng lặp, hàm và xử lý lỗi trong chương trình.
+Yêu cầu:
+- Mỗi câu hỏi có 4 phương án lựa chọn (A, B, C, D).
+- Cung cấp đáp án đúng và giải thích ngắn gọn tại sao đáp án đó đúng.
+- Các câu hỏi có mức độ từ dễ đến trung bình, phù hợp với sinh viên mới học lập trình.</pre>
+              </div>
+
+              <!-- V3 -->
+              <div class="code-box" style="margin: 0; border-color: var(--color-plum);">
+                <div class="code-box__header" style="background: rgba(113, 59, 75, 0.14);">
+                  <span>Phiên bản 3 — Prompt Nâng cao (Thang đo Bloom bậc Phân tích/Đánh giá + Phân tích bẫy phương án nhiễu)</span>
+                  <button class="copy-btn" type="button">Sao chép</button>
+                </div>
+                <pre>Bạn là một giảng viên lập trình Python có kinh nghiệm giảng dạy và xây dựng đề kiểm tra cho sinh viên đại học. Hãy tạo một bộ câu hỏi đánh giá kiến thức gồm 3 câu hỏi tình huống thực tế về chủ đề: Phân tích và sửa lỗi trong chương trình Python.
+
+Yêu cầu thiết kế câu hỏi:
+- Các câu hỏi phải tập trung vào mức độ Phân tích (Analyze) và Đánh giá (Evaluate) theo Thang đo Bloom.
+- Xây dựng các tình huống cụ thể trong quá trình lập trình, chẳng hạn như chương trình cho kết quả sai, lỗi khi xử lý dữ liệu hoặc vòng lặp hoạt động không như mong muốn.
+- Các phương án sai phải có tính hợp lý, phản ánh những lỗi hoặc cách hiểu nhầm mà người mới học lập trình thường gặp, không nên quá dễ nhận biết.
+
+Cấu trúc trình bày cho mỗi câu hỏi:
+1. [Tình huống]: Mô tả ngắn gọn vấn đề xảy ra trong chương trình.
+2. [Câu hỏi]: Yêu cầu người học xác định nguyên nhân hoặc lựa chọn cách sửa lỗi phù hợp nhất.
+3. [4 phương án A, B, C, D].
+4. [Phân tích đáp án]:
+   - Đáp án đúng: Giải thích tại sao cách xử lý này phù hợp nhất.
+   - Phân tích từng phương án sai: Chỉ ra lỗi trong cách suy luận hoặc hạn chế của từng lựa chọn.
+   - Kiến thức cần nhớ: Tóm tắt ngắn gọn kiến thức lập trình liên quan đến câu hỏi.</pre>
+              </div>
+            </div>
+
+            <!-- Bảng so sánh Tác vụ 3 -->
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th style="width: 190px;">Tiêu chí đánh giá</th>
+                    <th>Phiên bản Cơ bản</th>
+                    <th>Phiên bản Cải tiến</th>
+                    <th>Phiên bản Nâng cao</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Cấp độ nhận thức (Thang đo Bloom)</strong></td>
+                    <td><strong>Cấp 1–2 (Nhớ &amp; Hiểu):</strong> Chủ yếu kiểm tra khả năng nhớ định nghĩa và cú pháp Python cơ bản.</td>
+                    <td><strong>Cấp 2–3 (Hiểu &amp; Vận dụng):</strong> Kiểm tra khả năng hiểu và vận dụng kiến thức về kiểu dữ liệu, vòng lặp, hàm và xử lý lỗi.</td>
+                    <td><strong>Cấp 4–5 (Phân tích &amp; Đánh giá):</strong> Tập trung phân tích nguyên nhân gây lỗi (bug) và đánh giá phương án sửa lỗi trong tình huống thực tế.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Chất lượng phương án nhiễu (Distractors)</strong></td>
+                    <td>Các đáp án sai khá dễ nhận biết, người học dễ dàng chọn đúng bằng phương pháp loại trừ.</td>
+                    <td>Các phương án sai có liên quan đến nội dung câu hỏi, tạo được sự phân vân nhất định nhưng vẫn khá dễ đoán.</td>
+                    <td>Các phương án sai phản ánh sát những lỗi tư duy và ngộ nhận phổ biến ở người mới học Python, buộc phải phân tích kỹ trước khi chọn.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Giá trị củng cố năng lực</strong></td>
+                    <td>Chủ yếu giúp ôn lại trí nhớ ngắn hạn về lý thuyết đã học.</td>
+                    <td>Giúp hệ thống hóa kiến thức cơ bản và áp dụng vào bài tập đơn giản.</td>
+                    <td>Rèn luyện trực tiếp tư duy chẩn đoán lỗi, đánh giá giải pháp và ghi nhớ sâu nhờ phần phân tích từng đáp án sai.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ==================== PHẦN III: PHÂN TÍCH TẠI SAO PROMPT NÂNG CAO VƯỢT TRỘI ==================== -->
+          <section id="phan-4-ly-giai" class="content-block reveal">
+            <h2 class="content-block__title">III. Phân tích lý do tại sao Prompt nâng cao hiệu quả vượt trội</h2>
+            <p style="margin-bottom: 1.25rem;">
+              Khi so sánh kết quả thử nghiệm trên cả 3 tác vụ, mình nhận thấy Prompt nâng cao cho đầu ra tốt hơn rõ rệt nhờ 4 cách điều hướng sau:
+            </p>
+
+            <div class="grid-2">
+              <article class="card">
+                <div class="card__number">01</div>
+                <h3 class="card__title">Thiết lập bối cảnh chuyên môn (Role Prompting)</h3>
+                <p style="font-size: 0.88rem;">
+                  Prompt cơ bản thiếu định vị vai trò nên AI trả lời theo văn phong phổ thông trung bình. Khi gán vai trò <em>“trợ lý nghiên cứu”</em>, <em>“giảng viên Giải tích cho sinh viên Vật lý”</em> hay <em>“giảng viên lập trình Python”</em>, mô hình lập tức thu hẹp miền từ vựng và chuẩn hóa góc nhìn chuyên môn. Hiệu quả của phân vai càng phát huy rõ khi đi kèm tiêu chí đầu ra cụ thể.
+                </p>
+              </article>
+
+              <article class="card">
+                <div class="card__number">02</div>
+                <h3 class="card__title">Phân rã tư duy theo từng bước (Chain-of-Thought)</h3>
+                <p style="font-size: 0.88rem;">
+                  Khi gộp nhiều yêu cầu phức tạp vào một câu ngắn, LLM dễ ưu tiên khía cạnh dễ viết và bỏ sót phần cốt lõi. Việc chia nhỏ nhiệm vụ thành các bước tuần tự (xác định giả thuyết → kiểm tra số liệu → tìm hạn chế; hoặc từ trực giác chuyển động → biến thiên trung bình → giới hạn <span class="math-inline">Δx → 0</span>) buộc AI xử lý thấu đáo từng mắt xích trung gian trước khi kết luận.
+                </p>
+              </article>
+
+              <article class="card">
+                <div class="card__number">03</div>
+                <h3 class="card__title">Định hình cấu trúc đầu ra (Structured Template)</h3>
+                <p style="font-size: 0.88rem;">
+                  Một câu trả lời nhiều chữ chưa chắc có giá trị học tập nếu trình bày rối rắm. Khuôn mẫu đầu ra (Markdown/JSON gồm <em>Đóng góp chính, Phương pháp, Bằng chứng định lượng, Hạn chế</em> hoặc khung 4 mục kèm phân tích từng phương án sai ở bài Python) tác động ngược trở lại cách AI phân bổ thông tin, biến câu trả lời thành học liệu có thể sử dụng ngay.
+                </p>
+              </article>
+
+              <article class="card">
+                <div class="card__number">04</div>
+                <h3 class="card__title"> neo dữ liệu &amp; Ràng buộc phủ định (Grounding &amp; Negative Constraints)</h3>
+                <p style="font-size: 0.88rem;">
+                  Trong học thuật, tính trung thực quan trọng không kém khả năng diễn đạt. Ràng buộc rõ <em>“Không tự suy diễn; nếu không đề cập hãy ghi rõ: Tác giả không công bố trong văn bản”</em> thiết lập biên giới an toàn giúp kiềm chế đáng kể hiện tượng ảo giác (hallucination) — dù người học vẫn luôn giữ trách nhiệm kiểm chứng cuối cùng trên tài liệu gốc.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <!-- ==================== PHẦN IV: TỔNG HỢP KHUNG C.R.E.A.T.E & 5 NGUYÊN TẮC VÀNG ==================== -->
+          <section id="phan-5-nguyen-tac" class="content-block reveal">
+            <h2 class="content-block__title">IV. Tổng hợp khung cấu trúc C.R.E.A.T.E &amp; 5 nguyên tắc vàng viết Prompt</h2>
+
+            <div class="card" style="margin-bottom: 1.5rem;">
+              <span class="eyebrow" style="margin-bottom: 0.45rem;">Mô hình đúc kết từ thực nghiệm</span>
+              <h3 style="margin-bottom: 0.85rem;">1. Khung cấu trúc C.R.E.A.T.E dành cho Prompt học thuật</h3>
+              <div class="table-wrap">
+                <table class="editorial-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 210px;">Thành tố</th>
+                      <th>Ý nghĩa &amp; Cách vận dụng trong học tập</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>C — Context</strong><br /><span>(Bối cảnh)</span></td>
+                      <td>Cung cấp môn học, trình độ hiện tại và mục tiêu (VD: <em>sinh viên năm nhất ngành Vật lý học</em> cần hướng tiếp cận khác với học sinh phổ thông).</td>
+                    </tr>
+                    <tr>
+                      <td><strong>R — Role</strong><br /><span>(Vai trò)</span></td>
+                      <td>Xác định chuyên môn và phong cách sư phạm của AI (VD: <em>trợ lý nghiên cứu</em> khi đọc báo quốc tế, <em>giảng viên Giải tích</em> khi giải thích bản chất toán).</td>
+                    </tr>
+                    <tr>
+                      <td><strong>E — Explicit Task</strong><br /><span>(Nhiệm vụ cụ thể)</span></td>
+                      <td>Dùng động từ hành động sắc nét (<em>phân tích, đối chiếu, chẩn đoán lỗi, trích xuất số liệu</em>) thay vì yêu cầu mơ hồ chung chung.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>A — Algorithmic Thinking</strong><br /><span>(Tư duy từng bước)</span></td>
+                      <td>Chia nhiệm vụ thành lộ trình logic các bước/giai đoạn (VD: đi từ tỷ số biến thiên trung bình → quá trình lấy giới hạn → ý nghĩa tiếp tuyến).</td>
+                    </tr>
+                    <tr>
+                      <td><strong>T — Template</strong><br /><span>(Khuôn mẫu đầu ra)</span></td>
+                      <td>Quy định rõ cấu trúc mục, bảng biểu hoặc Markdown để không bỏ sót thông tin trọng yếu và dễ lưu trữ học liệu.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>E — Expectations &amp; Constraints</strong><br /><span>(Kỳ vọng &amp; Giới hạn)</span></td>
+                      <td>Đặt giới hạn độ dài, văn phong, cấp độ Bloom và rào chắn chống bịa số liệu (ghi rõ khi văn bản gốc không cung cấp thông tin).</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <h3 style="margin-bottom: 1rem;">2. Năm nguyên tắc vàng nâng cao hiệu quả học tập với AI</h3>
+            <div class="process-steps">
+              <div class="process-step">
+                <div class="process-step__num">01</div>
+                <div>
+                  <h4>Xác định đúng mục tiêu trước khi đặt câu hỏi (Goal-Oriented Prompting)</h4>
+                  <p>Phân định rõ mình đang cần hiểu bản chất, ghi nhớ nhanh, vận dụng giải bài hay phản biện. Thay vì hỏi <em>“Giải thích đạo hàm”</em>, hãy hỏi rõ quá trình hình thành đạo hàm từ tỷ số biến thiên trung bình gắn với vận tốc tức thời.</p>
+                </div>
+              </div>
+              <div class="process-step">
+                <div class="process-step__num">02</div>
+                <div>
+                  <h4>Thiết kế câu lệnh phù hợp với đặc thù từng nhiệm vụ (Task-Specific Prompting)</h4>
+                  <p>Không dùng một khuôn rập máy móc cho mọi việc: đọc bài báo khoa học cần ưu tiên <em>độ chính xác số liệu &amp; chống suy diễn</em>; học khái niệm khó cần ưu tiên <em>tiến trình sư phạm &amp; ví dụ trực quan</em>; ôn tập cần ưu tiên <em>thang đo nhận thức Bloom &amp; chất lượng phương án nhiễu</em>.</p>
+                </div>
+              </div>
+              <div class="process-step">
+                <div class="process-step__num">03</div>
+                <div>
+                  <h4>Tăng cường tư duy chủ động thay vì chép đáp án có sẵn (Active Learning)</h4>
+                  <p>Chủ động yêu cầu AI đóng vai người gợi mở: <em>“Đừng đưa ra lời giải ngay. Hãy gợi ý từng bước để tôi tự tìm nguyên nhân gây lỗi trong chương trình Python”</em> hoặc yêu cầu đặt câu hỏi vận dụng cuối bài.</p>
+                </div>
+              </div>
+              <div class="process-step">
+                <div class="process-step__num">04</div>
+                <div>
+                  <h4>Duy trì tư duy phản biện và kiểm chứng thông tin (Critical Thinking &amp; Verification)</h4>
+                  <p>Luôn yêu cầu AI tách bạch giữa dữ kiện thực nghiệm trong bài gốc với suy luận diễn giải, đồng thời tự tay kiểm tra lại các biến đổi toán học và điều kiện áp dụng công thức.</p>
+                </div>
+              </div>
+              <div class="process-step">
+                <div class="process-step__num">05</div>
+                <div>
+                  <h4>Tự động hóa định dạng lưu trữ tri thức (Structured Output for PKM)</h4>
+                  <p>Yêu cầu xuất đầu ra dưới dạng bảng biểu hoặc Markdown chuẩn để chuyển thẳng thành hệ thống ghi chú cá nhân (Notion, Obsidian, Anki Flashcards).</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== PHẦN V: KẾT LUẬN & TÀI LIỆU / MINH CHỨNG ĐÍNH KÈM ==================== -->
+          <section id="dinh-kem" class="content-block reveal">
+            <h2 class="content-block__title">V. Kết luận &amp; Hệ thống minh chứng thực nghiệm</h2>
+            <p class="quote-serif" style="font-size: 1.12rem; margin-bottom: 1.35rem; padding-left: 1rem; border-left: 2px solid var(--color-plum);">
+              “Qua ba tác vụ thực nghiệm, Prompt Engineering không đơn thuần là mẹo viết câu lệnh để nhận câu trả lời hay hơn, mà bản chất là quá trình xác định mục tiêu nhận thức, tổ chức tư duy có cấu trúc và thiết lập tiêu chí thẩm định thông tin khoa học.”
+            </p>
+
+            <div class="attachment-list">
+              <a href="../assets/docs/BaiTap3_3.4_PromptEngineering_LeGiaHan.docx" download class="attachment-item">
+                <div class="attachment-item__meta">
+                  <span>Báo cáo thực hành gốc (.docx)</span>
+                  <strong>Báo cáo Kỹ năng Prompt Engineering — Lê Gia Hân</strong>
+                </div>
+                <span>↓</span>
+              </a>
+              <a href="https://drive.google.com/drive/folders/1p8NnjSxfFI5DmBbtqLOXg8AFZ8CHO8d9?usp=sharing" target="_blank" rel="noopener noreferrer" class="attachment-item">
+                <div class="attachment-item__meta">
+                  <span>Minh chứng Tác vụ 01 (Google Drive)</span>
+                  <strong>Ảnh chụp thử nghiệm 3 cấp độ Prompt — Bài báo CERN</strong>
+                </div>
+                <span>↗</span>
+              </a>
+              <a href="https://drive.google.com/drive/folders/1ZUU-LHubL48G1z5HqNZTV-GS-pL505aj?usp=drive_link" target="_blank" rel="noopener noreferrer" class="attachment-item">
+                <div class="attachment-item__meta">
+                  <span>Minh chứng Tác vụ 02 (Google Drive)</span>
+                  <strong>Ảnh chụp thử nghiệm 3 cấp độ Prompt — Giải thích Đạo hàm</strong>
+                </div>
+                <span>↗</span>
+              </a>
+              <a href="https://drive.google.com/drive/folders/1v1a_D2e-WmdbDiZgVh3EkF2A7Rm3wW9D?usp=drive_link" target="_blank" rel="noopener noreferrer" class="attachment-item">
+                <div class="attachment-item__meta">
+                  <span>Minh chứng Tác vụ 03 (Google Drive)</span>
+                  <strong>Ảnh chụp thử nghiệm 3 cấp độ Prompt — Câu hỏi Python</strong>
+                </div>
+                <span>↗</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- ĐIỀU HƯỚNG BÀI TRƯỚC / BÀI TIẾP -->
+          <nav class="lesson-pagination" aria-label="Điều hướng bài tập">
+            <a href="bai-2.html" class="page-nav-card">
+              <span>← Bài trước</span>
+              <strong>Bài 2: Khai thác dữ liệu và thông tin</strong>
+            </a>
+            <a href="bai-4.html" class="page-nav-card page-nav-card--next">
+              <span>Bài tiếp theo →</span>
+              <strong>Bài 4: Giao tiếp và hợp tác trong môi trường số</strong>
+            </a>
+          </nav>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>© 2026 Lê Gia Hân (MSV: 26000399 · K71 Tài năng Vật lý học) · Bài 3 (Mục 3.4)</span>
+        <a href="../projects.html" style="color: var(--color-plum); font-weight: 500;">Xem toàn bộ 6 Bài tập →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

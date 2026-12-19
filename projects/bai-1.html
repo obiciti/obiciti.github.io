@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 1: Thao tác cơ bản với tệp tin và thư mục — Lê Gia Hân</title>
+  <meta name="description" content="Bài tập 1 (Mục 1.4): Thực hành 12 bước tạo, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp tin & thư mục trên hệ điều hành Windows." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand__title">Lê Gia Hân</span>
+        <span class="brand__subtitle">MSV: 26000399 · K71 Tài năng Vật lý học · HUS</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Mở menu điều hướng">Menu ☰</button>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a href="../index.html" class="nav-link">01. Giới thiệu</a>
+        <a href="../projects.html" class="nav-link is-active">02. Dự án (6 Bài tập)</a>
+        <a href="../reflection.html" class="nav-link">03. Tổng kết</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== PAGE HERO ==================== -->
+    <section class="page-hero">
+      <div class="undertone-dots undertone-dots--tr"></div>
+      <div class="container reveal">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Trang Giới thiệu</a>
+          <span class="breadcrumb__sep">/</span>
+          <a href="../projects.html">Trang Dự án</a>
+          <span class="breadcrumb__sep">/</span>
+          <span>Bài 01 (Mục 1.4)</span>
+        </nav>
+
+        <div class="page-hero__meta">
+          <span class="tag tag--plum">Bài tập 1 · Bài 1</span>
+          <span class="tag">Mục 1.4: Thao tác cơ bản với tệp tin và thư mục</span>
+          <span class="tag">Windows 11 · 12 Bước · 21 Ảnh minh chứng</span>
+        </div>
+
+        <h1>Máy tính và các thiết bị ngoại vi</h1>
+        <p class="page-hero__desc">
+          Thực hành thành thạo các thao tác quản lý thư mục và tệp tin trên hệ điều hành Windows (File Explorer): khởi tạo, đổi tên, phân biệt sao chép (<code>Copy</code>) và di chuyển (<code>Cut</code>), xóa tạm thời vào Thùng rác (<code>Delete</code>), xóa vĩnh viễn (<code>Shift + Delete</code>) và khôi phục dữ liệu (<code>Restore</code>).
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== LESSON CONTENT ==================== -->
+    <section class="section">
+      <div class="container lesson-layout">
+
+        <!-- MỤC LỤC BÀI TẬP (Bám sát 4 tiêu chí Rubric) -->
+        <aside class="lesson-toc reveal">
+          <p class="lesson-toc__title">Nội dung Bài 01</p>
+          <ul>
+            <li><a href="#muc-tieu">1. Mục tiêu &amp; Thông tin thực hành</a></li>
+            <li><a href="#phan-1-thu-muc">2. Thao tác với thư mục (Bước 1–4, 7)</a></li>
+            <li><a href="#phan-2-tep-tin">3. Tạo &amp; Đổi tên tệp tin (Bước 5–6)</a></li>
+            <li><a href="#phan-3-copy-cut">4. Sao chép vs. Di chuyển (Bước 8–9)</a></li>
+            <li><a href="#phan-4-xoa-khoi-phuc">5. Xóa &amp; Khôi phục Recycle Bin (Bước 10–12)</a></li>
+            <li><a href="#so-sanh-nhanh">6. Tổng kết phân biệt thao tác &amp; Rubric</a></li>
+            <li><a href="#dinh-kem">7. Tệp báo cáo gốc đính kèm</a></li>
+          </ul>
+        </aside>
+
+        <div>
+          <!-- 1. MỤC TIÊU & TỔNG QUAN CẤU TRÚC THỰC HÀNH -->
+          <section id="muc-tieu" class="content-block reveal">
+            <h2 class="content-block__title">1. Mục tiêu bài tập &amp; Không gian thực hành</h2>
+            <p>
+              Rèn luyện kỹ năng tạo, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp tin, thư mục một cách chính xác, có hệ thống trên hệ điều hành <strong>Windows 11</strong> thông qua trình quản lý tệp <strong>File Explorer</strong>. Toàn bộ quá trình được ghi lại trực quan qua <strong>21 ảnh chụp màn hình</strong> tương ứng với 12 bước yêu cầu (nhấn vào từng ảnh để phóng to).
+            </p>
+
+            <div class="grid-2" style="margin-top: 1.25rem;">
+              <div class="card" style="padding: 1.35rem;">
+                <span class="eyebrow" style="margin-bottom: 0.4rem;">Thông tin sinh viên thực hiện</span>
+                <p style="font-size: 0.88rem; margin-bottom: 0.35rem;"><strong>Họ và tên:</strong> Lê Gia Hân</p>
+                <p style="font-size: 0.88rem; margin-bottom: 0.35rem;"><strong>Mã sinh viên:</strong> 26000399</p>
+                <p style="font-size: 0.88rem; margin-bottom: 0.35rem;"><strong>Lớp / Ngành:</strong> K71 Tài năng Vật lý học</p>
+                <p style="font-size: 0.88rem;"><strong>Môi trường:</strong> Windows 11 · Đường dẫn <code>C:\Users\Administrator\Documents\</code></p>
+              </div>
+
+              <div class="code-box" style="margin: 0;">
+                <div class="code-box__header">
+                  <span>Sơ đồ biến đổi cây thư mục qua bài thực hành</span>
+                  <button class="copy-btn" type="button">Sao chép</button>
+                </div>
+                <pre>Documents/
+└── ThucHanh_LeGiaHan/               (Tạo ở Bước 3)
+    ├── GhiChu.txt → GhiChuQuanTrong.txt (Bước 5, 6)
+    ├── DiChuyen.txt                 (Tạo &amp; Cut ở Bước 9)
+    └── TaiLieu/                     (Tạo ở Bước 7)
+        ├── GhiChuQuanTrong.txt      (Copy B8 → Delete B10 → Restore B12)
+        └── DiChuyen.txt             (Paste B9 → Shift+Delete B11)</pre>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. NHÓM TIÊU CHÍ 1: THAO TÁC VỚI THƯ MỤC (BƯỚC 1, 2, 3, 4 & 7) -->
+          <section id="phan-1-thu-muc" class="content-block reveal">
+            <h2 class="content-block__title">2. Khởi tạo &amp; Điều hướng thư mục (Bước 1 – Bước 4 &amp; Bước 7)</h2>
+            <p style="margin-bottom: 1.25rem;">
+              Đáp ứng <strong>Tiêu chí 1 (Thao tác với thư mục — 3.0 điểm)</strong>: Mở đúng trình quản lý tệp, lựa chọn thư mục lưu trữ phù hợp (<code>Documents</code> khi thao tác trên ổ hệ thống <code>C:</code>) và đặt tên thư mục không dấu đúng quy tắc <code>ThucHanh_hotensinhvien</code>.
+            </p>
+
+            <div class="practice-group">
+              <!-- Bước 1 -->
+              <article class="step-card">
+                <div class="step-card__header">
+                  <span class="step-badge">Bước 01</span>
+                  <h3>Mở trình quản lý tệp File Explorer</h3>
+                </div>
+                <p class="step-card__desc">
+                  Nhấn tổ hợp phím tắt <code>Windows + E</code> hoặc nhấp chuột trực tiếp vào biểu tượng thư mục màu vàng trên thanh tác vụ (Taskbar).
+                </p>
+                <div class="screenshot-grid">
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image1.png" alt="Bước 1: Mở File Explorer từ biểu tượng thư mục màu vàng trên thanh tác vụ Windows" data-lightbox="../assets/images/bai-1/image1.png" />
+                    <figcaption>Hình 1.1 — Nhấp chọn biểu tượng File Explorer trên thanh Taskbar (hoặc nhấn Windows + E).</figcaption>
+                  </figure>
+                </div>
+              </article>
+
+              <!-- Bước 2 -->
+              <article class="step-card">
+                <div class="step-card__header">
+                  <span class="step-badge">Bước 02</span>
+                  <h3>Truy cập ổ đĩa và thư mục lưu trữ thực hành</h3>
+                </div>
+                <p class="step-card__desc">
+                  Ở thanh điều hướng bên trái, chọn <strong>This PC</strong>. Thực hiện truy cập vào thư mục <strong>Documents</strong> (<code>This PC &gt; WIN (C:) &gt; Users &gt; Administrator &gt; Documents</code>) theo đúng hướng dẫn an toàn dữ liệu trên ổ hệ thống.
+                </p>
+                <div class="screenshot-grid">
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image2.png" alt="Bước 2a: Chọn This PC ở cột điều hướng bên trái của File Explorer" data-lightbox="../assets/images/bai-1/image2.png" />
+                    <figcaption>Hình 2.1 — Chọn mục This PC ở khung điều hướng bên trái.</figcaption>
+                  </figure>
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image3.png" alt="Bước 2b: Đi tới thư mục Documents để bắt đầu không gian thực hành" data-lightbox="../assets/images/bai-1/image3.png" />
+                    <figcaption>Hình 2.2 — Mở thư mục Documents làm không gian lưu trữ thực hành.</figcaption>
+                  </figure>
+                </div>
+              </article>
+
+              <!-- Bước 3 -->
+              <article class="step-card">
+                <div class="step-card__header">
+                  <span class="step-badge">Bước 03</span>
+                  <h3>Tạo thư mục gốc <code>ThucHanh_LeGiaHan</code></h3>
+                </div>
+                <p class="step-card__desc">
+                  Nhấp chuột phải vào khoảng trống trong <code>Documents</code> → chọn <strong>New</strong> → <strong>Folder</strong>, đặt tên đúng quy chuẩn <code>ThucHanh_LeGiaHan</code> và nhấn <code>Enter</code>.
+                </p>
+                <div class="screenshot-grid">
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image4.png" alt="Bước 3a: Menu chuột phải chọn New -> Folder để tạo thư mục mới" data-lightbox="../assets/images/bai-1/image4.png" />
+                    <figcaption>Hình 3.1 — Nhấp chuột phải chọn New → Folder.</figcaption>
+                  </figure>
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image5.png" alt="Bước 3b: Thư mục ThucHanh_LeGiaHan được khởi tạo thành công" data-lightbox="../assets/images/bai-1/image5.png" />
+                    <figcaption>Hình 3.2 — Thư mục gốc <code>ThucHanh_LeGiaHan</code> sau khi đặt tên.</figcaption>
+                  </figure>
+                </div>
+              </article>
+
+              <!-- Bước 4 -->
+              <article class="step-card">
+                <div class="step-card__header">
+                  <span class="step-badge">Bước 04</span>
+                  <h3>Truy cập vào thư mục vừa tạo</h3>
+                </div>
+                <p class="step-card__desc">
+                  Nhấp đúp chuột vào thư mục <code>ThucHanh_LeGiaHan</code>. Thanh địa chỉ (Address Bar) hiển thị rõ đường dẫn hiện tại và trạng thái thư mục trống sẵn sàng thao tác.
+                </p>
+                <div class="screenshot-grid">
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image6.png" alt="Bước 4: Giao diện bên trong thư mục ThucHanh_LeGiaHan vừa tạo" data-lightbox="../assets/images/bai-1/image6.png" />
+                    <figcaption>Hình 4.1 — Bên trong thư mục <code>ThucHanh_LeGiaHan</code> (This folder is empty).</figcaption>
+                  </figure>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 3. NHÓM TIÊU CHÍ 2: THAO TÁC VỚI TỆP TIN & THƯ MỤC CON (BƯỚC 5, 6, 7) -->
+          <section id="phan-2-tep-tin" class="content-block reveal">
+            <h2 class="content-block__title">3. Khởi tạo, đổi tên tệp văn bản &amp; tạo thư mục con (Bước 5 – Bước 7)</h2>
+            <p style="margin-bottom: 1.25rem;">
+              Đáp ứng <strong>Tiêu chí 2 (Thao tác với tệp tin — 3.0 điểm)</strong>: Khởi tạo đúng định dạng văn bản thuần (<code>.txt</code>), thực hiện đổi tên tệp chính xác không sai lệch phần mở rộng và tổ chức thêm thư mục con <code>TaiLieu</code>.
+            </p>
+
+            <div class="practice-group">
+              <!-- Bước 5 -->
+              <article class="step-card">
+                <div class="step-card__header">
+                  <span class="step-badge">Bước 05</span>
+                  <h3>Tạo tệp tin văn bản <code>GhiChu.txt</code></h3>
+                </div>
+                <p class="step-card__desc">
+                  Bên trong <code>ThucHanh_LeGiaHan</code>, nhấp chuột phải vào khoảng trống → chọn <strong>New</strong> → <strong>Text Document</strong>, đặt tên tệp là <code>GhiChu.txt</code> và nhấn <code>Enter</code>.
+                </p>
+                <div class="screenshot-grid">
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image7.png" alt="Bước 5a: Chọn New -> Text Document từ menu ngữ cảnh" data-lightbox="../assets/images/bai-1/image7.png" />
+                    <figcaption>Hình 5.1 — Chọn New → Text Document.</figcaption>
+                  </figure>
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image8.png" alt="Bước 5b: Tệp văn bản GhiChu.txt xuất hiện đúng định dạng Text Document" data-lightbox="../assets/images/bai-1/image8.png" />
+                    <figcaption>Hình 5.2 — Tệp <code>GhiChu.txt</code> được tạo đúng định dạng Text Document.</figcaption>
+                  </figure>
+                </div>
+              </article>
+
+              <!-- Bước 6 -->
+              <article class="step-card">
+                <div class="step-card__header">
+                  <span class="step-badge">Bước 06</span>
+                  <h3>Đổi tên tệp tin thành <code>GhiChuQuanTrong.txt</code></h3>
+                </div>
+                <p class="step-card__desc">
+                  Nhấp chuột phải vào tệp <code>GhiChu.txt</code> → chọn biểu tượng <strong>Rename</strong> (hoặc phím tắt <code>F2</code>), nhập tên mới <code>GhiChuQuanTrong.txt</code> và nhấn <code>Enter</code>.
+                </p>
+                <div class="screenshot-grid">
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image9.png" alt="Bước 6a: Chọn biểu tượng Rename trên thanh tác vụ nhanh của menu chuột phải" data-lightbox="../assets/images/bai-1/image9.png" />
+                    <figcaption>Hình 6.1 — Chọn thao tác Rename trên tệp <code>GhiChu.txt</code>.</figcaption>
+                  </figure>
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image10.png" alt="Bước 6b: Tệp đã được đổi tên thành GhiChuQuanTrong.txt" data-lightbox="../assets/images/bai-1/image10.png" />
+                    <figcaption>Hình 6.2 — Hoàn tất đổi tên thành <code>GhiChuQuanTrong.txt</code>.</figcaption>
+                  </figure>
+                </div>
+              </article>
+
+              <!-- Bước 7 -->
+              <article class="step-card">
+                <div class="step-card__header">
+                  <span class="step-badge">Bước 07</span>
+                  <h3>Tạo thư mục con <code>TaiLieu</code></h3>
+                </div>
+                <p class="step-card__desc">
+                  Tiếp tục trong thư mục <code>ThucHanh_LeGiaHan</code>, nhấp chuột phải → <strong>New</strong> → <strong>Folder</strong> và đặt tên thư mục con là <code>TaiLieu</code>.
+                </p>
+                <div class="screenshot-grid">
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image4.png" alt="Bước 7a: Thao tác New -> Folder tạo thư mục con" data-lightbox="../assets/images/bai-1/image4.png" />
+                    <figcaption>Hình 7.1 — Thực hiện lệnh New → Folder.</figcaption>
+                  </figure>
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image11.png" alt="Bước 7b: Thư mục con TaiLieu nằm cùng cấp với tệp GhiChuQuanTrong.txt" data-lightbox="../assets/images/bai-1/image11.png" />
+                    <figcaption>Hình 7.2 — Thư mục con <code>TaiLieu</code> hiển thị cùng tệp <code>GhiChuQuanTrong.txt</code>.</figcaption>
+                  </figure>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 4. NHÓM TIÊU CHÍ 3: SAO CHÉP (COPY) VÀ DI CHUYỂN (CUT) (BƯỚC 8 & 9) -->
+          <section id="phan-3-copy-cut" class="content-block reveal">
+            <h2 class="content-block__title">4. Sao chép (Copy &amp; Paste) và Di chuyển (Cut &amp; Paste) (Bước 8 – Bước 9)</h2>
+            <p style="margin-bottom: 1.25rem;">
+              Đáp ứng <strong>Tiêu chí 3 (Sao chép, di chuyển và xóa tệp/thư mục — 2.0 điểm)</strong>: Minh chứng rõ sự khác biệt bản chất — <code>Copy</code> tạo thêm bản sao tại đích mà vẫn giữ nguyên tệp gốc ở thư mục cha, trong khi <code>Cut</code> chuyển hẳn tệp sang vị trí mới và xóa khỏi vị trí cũ.
+            </p>
+
+            <div class="practice-group">
+              <!-- Bước 8 -->
+              <article class="step-card">
+                <div class="step-card__header">
+                  <span class="step-badge">Bước 08</span>
+                  <h3>Sao chép tệp tin <code>GhiChuQuanTrong.txt</code> vào <code>TaiLieu</code> (Copy &amp; Paste)</h3>
+                </div>
+                <p class="step-card__desc">
+                  Nhấp chuột phải vào <code>GhiChuQuanTrong.txt</code> → chọn <strong>Copy</strong> (<code>Ctrl + C</code>), sau đó mở thư mục con <code>TaiLieu</code> và chọn <strong>Paste</strong> (<code>Ctrl + V</code>). Lúc này tồn tại đồng thời 2 bản của tệp ở cả thư mục gốc và thư mục con.
+                </p>
+                <div class="screenshot-grid">
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image12.png" alt="Bước 8a: Nhấp chuột phải vào GhiChuQuanTrong.txt và chọn Copy" data-lightbox="../assets/images/bai-1/image12.png" />
+                    <figcaption>Hình 8.1 — Chọn lệnh Copy trên tệp <code>GhiChuQuanTrong.txt</code>.</figcaption>
+                  </figure>
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image13.png" alt="Bước 8b: Dán bản sao GhiChuQuanTrong.txt vào bên trong thư mục TaiLieu" data-lightbox="../assets/images/bai-1/image13.png" />
+                    <figcaption>Hình 8.2 — Bản sao của <code>GhiChuQuanTrong.txt</code> xuất hiện trong <code>TaiLieu</code>.</figcaption>
+                  </figure>
+                </div>
+              </article>
+
+              <!-- Bước 9 -->
+              <article class="step-card">
+                <div class="step-card__header">
+                  <span class="step-badge">Bước 09</span>
+                  <h3>Di chuyển tệp tin <code>DiChuyen.txt</code> sang <code>TaiLieu</code> (Cut &amp; Paste)</h3>
+                </div>
+                <p class="step-card__desc">
+                  Quay lại <code>ThucHanh_LeGiaHan</code>, tạo tệp mới <code>DiChuyen.txt</code> → nhấp chuột phải chọn <strong>Cut</strong> (<code>Ctrl + X</code>) → đi vào thư mục <code>TaiLieu</code> và chọn <strong>Paste</strong> (<code>Ctrl + V</code>). Tệp gốc biến mất khỏi thư mục ngoài và chỉ còn nằm tại <code>TaiLieu</code>.
+                </p>
+                <div class="screenshot-grid">
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image14.png" alt="Bước 9a: Tạo tệp mới DiChuyen.txt tại thư mục ThucHanh_LeGiaHan" data-lightbox="../assets/images/bai-1/image14.png" />
+                    <figcaption>Hình 9.1 — Khởi tạo tệp <code>DiChuyen.txt</code> ở thư mục gốc.</figcaption>
+                  </figure>
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image15.png" alt="Bước 9b: Chọn thao tác Cut (biểu tượng cái kéo) trên tệp DiChuyen.txt" data-lightbox="../assets/images/bai-1/image15.png" />
+                    <figcaption>Hình 9.2 — Chọn lệnh Cut (<code>Ctrl + X</code>) để cắt tệp.</figcaption>
+                  </figure>
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image16.png" alt="Bước 9c: Dán tệp DiChuyen.txt vào thư mục TaiLieu thành công" data-lightbox="../assets/images/bai-1/image16.png" />
+                    <figcaption>Hình 9.3 — Tệp <code>DiChuyen.txt</code> đã chuyển hẳn vào <code>TaiLieu</code>.</figcaption>
+                  </figure>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 5. NHÓM TIÊU CHÍ 4: XÓA TẠM THỜI, XÓA VĨNH VIỄN & KHÔI PHỤC RECYCLE BIN (BƯỚC 10, 11, 12) -->
+          <section id="phan-4-xoa-khoi-phuc" class="content-block reveal">
+            <h2 class="content-block__title">5. Xóa tệp tin, Xóa vĩnh viễn &amp; Khôi phục từ Thùng rác (Bước 10 – Bước 12)</h2>
+            <p style="margin-bottom: 1.25rem;">
+              Đáp ứng <strong>Tiêu chí 4 (Thao tác với thùng rác và báo cáo — 2.0 điểm)</strong>: Phân biệt cơ chế xóa có thể phục hồi qua <strong>Recycle Bin</strong> (<code>Delete</code>) với cơ chế xóa bỏ trực tiếp khỏi hệ thống tệp (<code>Shift + Delete</code>), đồng thời thực hành khôi phục (<code>Restore</code>) tệp về đúng đường dẫn gốc.
+            </p>
+
+            <div class="practice-group">
+              <!-- Bước 10 -->
+              <article class="step-card">
+                <div class="step-card__header">
+                  <span class="step-badge">Bước 10</span>
+                  <h3>Xóa tệp tin vào Thùng rác (Delete → Recycle Bin)</h3>
+                </div>
+                <p class="step-card__desc">
+                  Trong thư mục <code>TaiLieu</code>, nhấp chuột phải vào bản sao <code>GhiChuQuanTrong.txt</code> → chọn biểu tượng thùng rác <strong>Delete</strong>. Tệp được chuyển an toàn vào <strong>Recycle Bin</strong> kèm thông tin vị trí ban đầu (<em>Original Location</em>).
+                </p>
+                <div class="screenshot-grid">
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image17.png" alt="Bước 10a: Nhấp chuột phải chọn biểu tượng Delete để xóa tệp vào Thùng rác" data-lightbox="../assets/images/bai-1/image17.png" />
+                    <figcaption>Hình 10.1 — Nhấp chuột phải chọn Delete.</figcaption>
+                  </figure>
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image18.png" alt="Bước 10b: Kiểm tra tệp đã xóa xuất hiện bên trong Recycle Bin" data-lightbox="../assets/images/bai-1/image18.png" />
+                    <figcaption>Hình 10.2 — Tệp xuất hiện trong Recycle Bin cùng thông tin Original Location.</figcaption>
+                  </figure>
+                </div>
+              </article>
+
+              <!-- Bước 11 -->
+              <article class="step-card">
+                <div class="step-card__header">
+                  <span class="step-badge">Bước 11</span>
+                  <h3>Xóa vĩnh viễn không qua Thùng rác (<code>Shift + Delete</code>)</h3>
+                </div>
+                <p class="step-card__desc">
+                  Chọn tệp cần xóa và nhấn tổ hợp phím <code>Shift + Delete</code>. Hệ điều hành Windows lập tức hiển thị hộp thoại cảnh báo xác nhận: <em>“Are you sure you want to permanently delete this file?”</em>. Khi chọn <strong>Yes</strong>, tệp bị xóa vĩnh viễn mà không đi qua Recycle Bin.
+                </p>
+                <div class="screenshot-grid">
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image19.png" alt="Bước 11: Hộp thoại cảnh báo xác nhận xóa vĩnh viễn Permanently Delete trên Windows" data-lightbox="../assets/images/bai-1/image19.png" />
+                    <figcaption>Hình 11.1 — Hộp thoại cảnh báo xác nhận xóa vĩnh viễn khi nhấn <code>Shift + Delete</code>.</figcaption>
+                  </figure>
+                </div>
+              </article>
+
+              <!-- Bước 12 -->
+              <article class="step-card">
+                <div class="step-card__header">
+                  <span class="step-badge">Bước 12</span>
+                  <h3>Khôi phục tệp tin từ Thùng rác (Restore)</h3>
+                </div>
+                <p class="step-card__desc">
+                  Mở <strong>Recycle Bin</strong> từ màn hình nền, chọn tệp <code>GhiChuQuanTrong.txt</code> đã xóa và nhấn <strong>Restore the selected items</strong> (hoặc nhấp chuột phải → <strong>Restore</strong>). Tệp được khôi phục nguyên vẹn về lại thư mục ban đầu.
+                </p>
+                <div class="screenshot-grid">
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image20.png" alt="Bước 12a: Chọn tệp trong Recycle Bin và nhấn Restore the selected items" data-lightbox="../assets/images/bai-1/image20.png" />
+                    <figcaption>Hình 12.1 — Chọn <code>Restore the selected items</code> trong Recycle Bin.</figcaption>
+                  </figure>
+                  <figure class="screenshot-figure">
+                    <img src="../assets/images/bai-1/image21.png" alt="Bước 12b: Tệp GhiChuQuanTrong.txt đã quay trở lại thư mục làm việc" data-lightbox="../assets/images/bai-1/image21.png" />
+                    <figcaption>Hình 12.2 — Tệp <code>GhiChuQuanTrong.txt</code> được khôi phục thành công.</figcaption>
+                  </figure>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 6. BẢNG PHÂN BIỆT NHANH & ĐỐI CHIẾU RUBRIC -->
+          <section id="so-sanh-nhanh" class="content-block reveal">
+            <h2 class="content-block__title">6. Tổng kết kiến thức &amp; Tự đối chiếu Rubric đánh giá</h2>
+
+            <div class="table-wrap" style="margin-bottom: 1.5rem;">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Cặp thao tác đối chiếu</th>
+                    <th>Phím tắt / Lệnh</th>
+                    <th>Bản chất &amp; Kết quả trên hệ thống tệp</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Sao chép (Copy)</strong> vs. <strong>Di chuyển (Cut)</strong></td>
+                    <td><code>Ctrl + C</code> / <code>Ctrl + X</code> → <code>Ctrl + V</code></td>
+                    <td><strong>Copy</strong> nhân bản tệp sang thư mục đích và giữ nguyên tệp gốc; <strong>Cut</strong> chuyển hẳn tệp sang đích và gỡ bỏ tệp khỏi vị trí ban đầu.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Xóa thường (Delete)</strong> vs. <strong>Xóa vĩnh viễn</strong></td>
+                    <td><code>Delete</code> vs. <code>Shift + Delete</code></td>
+                    <td><strong>Delete</strong> đưa tệp vào vùng đệm an toàn <em>Recycle Bin</em> (có thể <code>Restore</code>); <strong>Shift + Delete</strong> xóa thẳng khỏi danh mục quản lý và không thể khôi phục từ Thùng rác.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card">
+              <span class="eyebrow" style="margin-bottom: 0.4rem;">Đối chiếu 4 Tiêu chí Rubric (Mức 4 — Xuất sắc: 8.1 – 10.0 điểm)</span>
+              <ul style="font-size: 0.88rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.45rem;">
+                <li>✦ <strong>Tiêu chí 1 — Thao tác với thư mục (3đ):</strong> Hoàn thành 100% thao tác mở File Explorer, chọn đúng thư mục <code>Documents</code>, tạo <code>ThucHanh_LeGiaHan</code> và thư mục con <code>TaiLieu</code> đúng tên, đúng vị trí.</li>
+                <li>✦ <strong>Tiêu chí 2 — Thao tác với tệp tin (3đ):</strong> Tạo đúng định dạng <code>.txt</code> (<code>GhiChu.txt</code>, <code>DiChuyen.txt</code>) và đổi tên chuẩn xác thành <code>GhiChuQuanTrong.txt</code>.</li>
+                <li>✦ <strong>Tiêu chí 3 — Sao chép, di chuyển &amp; xóa (2đ):</strong> Thực hiện và phân biệt rõ <code>Copy &amp; Paste</code>, <code>Cut &amp; Paste</code>, <code>Delete</code> và <code>Shift + Delete</code>.</li>
+                <li>✦ <strong>Tiêu chí 4 — Thùng rác &amp; Báo cáo (2đ):</strong> Thực hiện đầy đủ thao tác kiểm tra &amp; khôi phục từ Recycle Bin, kèm <strong>21 ảnh chụp màn hình</strong> chất lượng cao (vượt xa mốc &gt; 8 ảnh của Mức 4).</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 7. SẢN PHẨM ĐÍNH KÈM -->
+          <section id="dinh-kem" class="content-block reveal">
+            <h2 class="content-block__title">7. Sản phẩm cuối cùng &amp; Tệp báo cáo đính kèm</h2>
+            <div class="attachment-list">
+              <a href="../assets/docs/BaiTap1_1.4_ThaoTacTepTinThuMuc_LeGiaHan.docx" download class="attachment-item">
+                <div class="attachment-item__meta">
+                  <span>Tệp văn bản gốc (.docx)</span>
+                  <strong>Báo cáo Bài tập 1.4 — Lê Gia Hân (26000399)</strong>
+                </div>
+                <span>↓</span>
+              </a>
+              <a href="../projects.html" class="attachment-item">
+                <div class="attachment-item__meta">
+                  <span>Danh mục Portfolio</span>
+                  <strong>Quay lại tổng quan 6 Dự án học tập</strong>
+                </div>
+                <span>→</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- ĐIỀU HƯỚNG BÀI TRƯỚC / BÀI TIẾP -->
+          <nav class="lesson-pagination" aria-label="Điều hướng bài tập">
+            <a href="../projects.html" class="page-nav-card">
+              <span>← Quay lại</span>
+              <strong>Danh mục 6 Dự án</strong>
+            </a>
+            <a href="bai-2.html" class="page-nav-card page-nav-card--next">
+              <span>Bài tiếp theo →</span>
+              <strong>Bài 2: Khai thác dữ liệu và thông tin</strong>
+            </a>
+          </nav>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>© 2026 Lê Gia Hân (MSV: 26000399 · K71 Tài năng Vật lý học) · Bài 1 (Mục 1.4)</span>
+        <a href="../projects.html" style="color: var(--color-plum); font-weight: 500;">Xem toàn bộ 6 Bài tập →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
